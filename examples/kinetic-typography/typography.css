@@ -1,0 +1,53 @@
+/* Fluid editorial typography tokens & optical helpers */
+:root {
+  --font-display: "PP Editorial New", "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", "Neue Haas Grotesk Text", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero-massive: clamp(3.75rem, 17vw, 18.5rem);
+  --text-display-xl: clamp(2.5rem, 6.8vw, 6rem);
+  --text-body: clamp(0.9375rem, 1vw, 1.0625rem);
+  --text-mono: clamp(0.75rem, 0.8vw, 0.8125rem);
+
+  --lh-massive: 0.84;
+  --lh-display: 0.96;
+  --lh-body: 1.58;
+
+  --track-massive: -0.045em;
+  --track-display: -0.03em;
+  --track-caps: 0.1em;
+}
+
+.editorial-massive {
+  font-family: var(--font-display);
+  font-size: var(--text-hero-massive);
+  line-height: var(--lh-massive);
+  letter-spacing: var(--track-massive);
+  font-optical-sizing: auto;
+}
+
+.editorial-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.editorial-quote {
+  hanging-punctuation: first allow-end;
+  text-indent: -0.4em;
+}
+
+.technical-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Descender-safe line clipping window */
+.line-mask {
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}

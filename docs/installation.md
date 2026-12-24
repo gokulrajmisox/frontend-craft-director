@@ -16,7 +16,7 @@ For reproducible usage, you can also check out a tagged release:
 
 ```bash
 cd frontend-craft-director
-git checkout v1.1.0
+git checkout v1.2.0
 ```
 
 ---
