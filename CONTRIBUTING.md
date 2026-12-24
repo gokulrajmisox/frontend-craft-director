@@ -16,7 +16,7 @@ Thank you for helping improve **Frontend Craft Director**. This repository is a 
 
 ## Contribution guidelines
 
-1. **Preserve the single source of truth:** All binding rules live in [`skill.md`](./skill.md). Do not create competing copies of the skill in other directories.
+1. **Preserve the single source of truth:** All binding rules live in [`skill.md`](./skill.md). Deep implementation guides in [`references/`](./references/) must remain aligned with `skill.md` without creating competing copies of core rules.
 2. **Respect the priority order:** Never weaken accessibility, real functionality, data integrity, or reduced-motion rules for visual effects (Section 20).
 3. **Avoid generic AI fluff:** Keep copy direct, concrete, and free of buzzwords, fake metrics, or unverifiable claims.
 4. **No unnecessary tooling:** Do not add npm packages, bundlers, or build infrastructure unless the repository genuinely needs them.
@@ -29,7 +29,7 @@ Thank you for helping improve **Frontend Craft Director**. This repository is a 
 Before opening a PR, verify:
 
 - [ ] Relative Markdown links resolve correctly.
-- [ ] All 20 interaction patterns in `skill.md` Section 17 remain intact (unless explicitly adding/revising with rationale).
+- [ ] All 20 interaction patterns in `skill.md` Section 17, the 7 section transitions in Section 21, and the 9 3D concepts in Section 22 remain intact (unless explicitly adding/revising with rationale).
 - [ ] No secrets, tokens, or personal credentials appear in any file.
 - [ ] Agent compatibility claims are honest and accurate.
 - [ ] `CHANGELOG.md` is noted if the change affects skill behavior or public docs.

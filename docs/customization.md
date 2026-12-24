@@ -53,7 +53,26 @@ Implement these patterns from Section 17 using the full interaction contract:
 
 ---
 
-## 4. Forking for a team
+## 4. Selecting section transitions & 3D techniques
+
+Section 21 (`section-transition-direction`) defines **7 cinematic section transitions**, and Section 22 (`cinematic-3d-art-direction`) defines **9 production 3D technical concepts**. Just like Section 17's interaction patterns, they are a **selective toolkit—not a checklist to force onto every site**.
+
+In your project override or prompt, specify only the techniques that fit your visual thesis and performance budget:
+
+```text
+Apply Section 23's 7-step decision protocol before editing:
+- Section transitions (Section 21): Use 02 Fullscreen Takeover (Hero -> Feature)
+  and 07 Shared Elements (Catalog Grid -> Product Inspection). Omit Animated
+  Edges, Typography Zoom, and Push-back.
+- 3D direction (Section 22): Real 3D adds value for the hero hardware view only.
+  Use 02 Bevel + Subdivision, 04 PBR Materials + Lightformer IBL, and 07 Soft
+  Contact Shadows. Omit Glass Transmission, Particles, and Depth of Field.
+- Mobile fallback: Replace WebGL canvas with static studio render below 768px.
+```
+
+---
+
+## 5. Forking for a team
 
 If your organization forks Frontend Craft Director:
 

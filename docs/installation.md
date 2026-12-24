@@ -1,8 +1,8 @@
 # Installation
 
-Frontend Craft Director is distributed as a single canonical Markdown file: [`skill.md`](../skill.md). No packages, compilers, or runtime plugins are required.
+Frontend Craft Director is centered on one canonical Markdown file: [`skill.md`](../skill.md), accompanied by modular deep-dive implementation guides in [`references/`](../references/) (`section-transition-direction.md` and `cinematic-3d-art-direction.md`). No packages, compilers, or runtime plugins are required.
 
-To avoid maintaining diverging copies, keep **one** canonical checkout or copy of `skill.md` and either symlink it or reference it from your agent's instruction file.
+`skill.md` works standalone if you copy a single file, and copying/symlinking the `references/` directory alongside it gives coding agents direct access to full React/TypeScript, GSAP, Framer Motion, Three.js/R3F, and GLSL code patterns. To avoid maintaining diverging copies, keep **one** canonical checkout and either symlink it or reference it from your agent's instruction file.
 
 ---
 
@@ -16,7 +16,7 @@ For reproducible usage, you can also check out a tagged release:
 
 ```bash
 cd frontend-craft-director
-git checkout v1.0.0
+git checkout v1.1.0
 ```
 
 ---
@@ -32,6 +32,7 @@ git checkout v1.0.0
 ```bash
 mkdir -p .claude/skills/frontend-craft-director
 cp /path/to/frontend-craft-director/skill.md .claude/skills/frontend-craft-director/SKILL.md
+cp -r /path/to/frontend-craft-director/references .claude/skills/frontend-craft-director/references
 ```
 
 **Global (user-level):**
@@ -39,12 +40,14 @@ cp /path/to/frontend-craft-director/skill.md .claude/skills/frontend-craft-direc
 ```bash
 mkdir -p ~/.claude/skills/frontend-craft-director
 cp /path/to/frontend-craft-director/skill.md ~/.claude/skills/frontend-craft-director/SKILL.md
+cp -r /path/to/frontend-craft-director/references ~/.claude/skills/frontend-craft-director/references
 ```
 
 On macOS/Linux, you can symlink instead of copying so `git pull` updates it automatically:
 
 ```bash
 ln -s /path/to/frontend-craft-director/skill.md ~/.claude/skills/frontend-craft-director/SKILL.md
+ln -s /path/to/frontend-craft-director/references ~/.claude/skills/frontend-craft-director/references
 ```
 
 ### OpenAI Codex
@@ -71,13 +74,14 @@ read and apply `skill.md` from `frontend-craft-director`.
 
 ### Antigravity
 
-Antigravity supports directory-based Markdown skills with YAML frontmatter (`name` and `description`), which [`skill.md`](../skill.md) already includes.
+Antigravity supports directory-based Markdown skills with YAML frontmatter (`name` and `description`), which [`skill.md`](../skill.md) already includes, plus progressive-disclosure `references/` files.
 
 **Global (check your local Antigravity config root):**
 
 ```bash
 mkdir -p ~/.gemini/config/skills/frontend-craft-director
 cp /path/to/frontend-craft-director/skill.md ~/.gemini/config/skills/frontend-craft-director/SKILL.md
+cp -r /path/to/frontend-craft-director/references ~/.gemini/config/skills/frontend-craft-director/references
 ```
 
 **Windows (PowerShell):**
@@ -85,11 +89,12 @@ cp /path/to/frontend-craft-director/skill.md ~/.gemini/config/skills/frontend-cr
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.gemini\config\skills\frontend-craft-director" | Out-Null
 Copy-Item "C:\path\to\frontend-craft-director\skill.md" "$HOME\.gemini\config\skills\frontend-craft-director\SKILL.md" -Force
+Copy-Item "C:\path\to\frontend-craft-director\references" "$HOME\.gemini\config\skills\frontend-craft-director\references" -Recurse -Force
 ```
 
 ### Kilo Code
 
-Reference `skill.md` from your project rules or paste its path into your custom instructions for frontend tasks. Avoid pasting partial summaries—link to or load the full canonical file so the 20 interaction patterns and checklists stay intact.
+Reference `skill.md` from your project rules or paste its path into your custom instructions for frontend tasks. Avoid pasting partial summaries—link to or load the full canonical file so the 20 interaction patterns, cinematic transition/3D modules, and checklists stay intact.
 
 ### Cursor
 
@@ -113,7 +118,7 @@ Attach [`skill.md`](../skill.md) directly to the conversation or include it in y
 
 ## 3. Manual installation (no git)
 
-Download `skill.md` directly from the [GitHub repository](https://github.com/gokulrajmisox/frontend-craft-director/blob/main/skill.md) and save it in your workspace or prompt library.
+Download `skill.md` directly from the [GitHub repository](https://github.com/gokulrajmisox/frontend-craft-director/blob/main/skill.md) and save it in your workspace or prompt library (optionally alongside `references/section-transition-direction.md` and `references/cinematic-3d-art-direction.md`).
 
 ---
 
@@ -126,7 +131,7 @@ cd /path/to/frontend-craft-director
 git pull origin main
 ```
 
-If you copied the file instead of symlinking it, re-copy `skill.md` to your target path and review [CHANGELOG.md](../CHANGELOG.md) for changes.
+If you copied the files instead of symlinking them, re-copy `skill.md` (and `references/` if used) to your target path and review [CHANGELOG.md](../CHANGELOG.md) for changes.
 
 ---
 
@@ -136,9 +141,11 @@ Ask your agent:
 
 ```text
 Confirm you can read frontend-craft-director/skill.md. List the 7-item priority
-order from Section 20 and confirm how many interaction patterns are in Section 17.
+order from Section 20, confirm how many interaction patterns are in Section 17,
+and name the two modules introduced in Sections 21 and 22.
 ```
 
 Expected answer:
 - 7 priority levels starting with *Correct functionality and data integrity* and ending with *Decorative polish*.
 - 20 interaction patterns in Section 17.
+- `section-transition-direction` (Section 21, 7 techniques) and `cinematic-3d-art-direction` (Section 22, 9 concepts).
