@@ -35,22 +35,23 @@ Frontend Craft Director applies a simple test:
 
 ---
 
-## 4. Photography-led composition & texture-derived 3D
+## 4. Photography-led composition & production-grade 3D craft
 
 - When imagery leads a hero, make it large enough to carry the composition. Layer display typography behind the subject only when the subject remains dominant and readable.
 - Sample palette hues directly from the photograph and use subtle tonal halftone textures derived from the image itself.
-- Derive 3D depth from real visual material (image planes, depth maps, layered masks, typography, surface lighting)—never random floating shapes. Always provide a static fallback and respect `prefers-reduced-motion`.
+- Derive 3D depth from real visual material (image planes, depth maps, layered masks, typography, procedural components, surface lighting)—never random floating shapes.
+- When real 3D earns its place (`cinematic-3d-art-direction`, Section 22), reject cheap unbeveled boxes, flat plastic materials, floating ungrounded shadows, square particles, and blown-out bloom. Calibrate geometry silhouettes, bevels, PBR maps, studio IBL, soft contact shadows, GPU-budgeted particles, selective HDR bloom, and filmic color grading—always paired with adaptive quality, static fallbacks, and `prefers-reduced-motion` support.
 
 ---
 
-## 5. Purposeful, interruptible motion
+## 5. Purposeful, interruptible motion & connected scenes
 
-Motion is an informational channel, not entertainment. It communicates:
-- What changed and where it came from.
+Motion is an informational channel, not entertainment. Sections should feel like **connected scenes in a continuous visual experience** (`section-transition-direction`, Section 21), not independent horizontal blocks stacked vertically. Motion communicates:
+- What changed, where something came from, and how adjacent sections relate.
 - What is connected and what has priority.
 - Whether the system is loading, waiting, succeeding, or failing.
 
-Prefer `transform` and `opacity`, avoid overlapping animation libraries, respect `prefers-reduced-motion`, and never delay navigation or task completion.
+Prefer scroll-linked animations for scroll-driven transitions, animate GPU-composited `transform`, `opacity`, and `clip-path`, avoid scroll hijacking and overlapping animation libraries, select only the transitions the narrative actually needs (typically 1–3 per page), respect `prefers-reduced-motion`, and never delay navigation or task completion.
 
 ---
 

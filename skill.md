@@ -1,8 +1,9 @@
 ---
 description: A production-grade frontend engineering, creative
-  direction, interaction design, motion, 3D, accessibility, and
-  anti-AI-slop skill. Use for building, redesigning, auditing, or
-  implementing frontend interfaces and web experiences.
+  direction, interaction design, cinematic section transitions, motion,
+  production 3D art direction, accessibility, and anti-AI-slop skill.
+  Use for building, redesigning, auditing, or implementing frontend
+  interfaces and web experiences.
 name: frontend-craft-director
 ---
 
@@ -107,9 +108,17 @@ Do not jump directly into JSX. Follow this sequence.
 Write a compact design brief before implementation: - Product and target
 audience. - Primary user journey. - Information hierarchy. - Visual
 concept and emotional tone. - Palette and typography direction. - Layout
-system and responsive behavior. - Motion principles. - 3D/parallax role,
-if applicable. - Accessibility requirements. - Performance budget and
-fallback behavior.
+system and responsive behavior. - Section relationships and natural
+transition opportunities (`section-transition-direction`, Section 21). -
+Motion principles. - Whether 3D actually adds value, and if so, the
+geometry, material, lighting, and rendering plan
+(`cinematic-3d-art-direction`, Section 22). - Accessibility
+requirements. - Performance budget and fallback behavior.
+
+Follow the 7-step Pre-Implementation Agent Decision Protocol
+(Section 23) before coding cinematic motion or 3D. Select only the
+transition and 3D techniques that genuinely elevate the design—never
+apply all seven transitions or all nine 3D techniques indiscriminately.
 
 Use a visual reference as a source of design reasoning, not as a
 template to copy. Extract its principles: composition, scale, pacing,
@@ -299,15 +308,42 @@ families. - Reusable duration tokens. - Consistent entrance/exit
 directions. - Clear transform origins. - Coordinated but non-blocking
 transitions.
 
-Prefer transform and opacity animations. Avoid layout-thrashing
-animation and unnecessary scroll listeners. Use GSAP when timeline
-choreography or ScrollTrigger is genuinely useful. Use Framer Motion
-when component state and layout transitions are the main need. Do not
-install multiple overlapping animation systems without a clear reason.
+Prefer transform and opacity animations (plus GPU-composited
+`clip-path` and SVG vector masks where appropriate). Avoid
+layout-thrashing animation and unnecessary scroll listeners. Use GSAP
+when timeline choreography, `ScrollTrigger`, or `Flip` is genuinely
+useful. Use Framer Motion when component state and React layout
+transitions (`layoutId`) are the main need. Do not install multiple
+overlapping animation systems without a clear reason.
 
-Recommended motion tools when suitable: - GSAP + ScrollTrigger for
-scroll narratives and precise timelines. - Framer Motion for React
-state-driven transitions and layout animation. - Lenis for carefully
+Treat section transitions as core art direction, not stacked horizontal
+blocks. For cinematic scene continuity, apply **Section 21
+(`section-transition-direction`)** and consult
+[`references/section-transition-direction.md`](./references/section-transition-direction.md)
+for implementation patterns and calibration.
+
+Mandatory motion direction rules: - Transitions must communicate a clear
+narrative or functional relationship between sections. - Prefer
+scroll-linked animation (`scrub` / scroll-driven timelines) when the
+transition is driven by scrolling. - Keep animations interruptible and
+reversible (scrolling back or cancelling mid-transition must recover
+cleanly). - Calibrate easing, timing, and stagger to physical context
+rather than boilerplate delays. - Support touch, mouse, and keyboard
+interactions equally (never trap focus or gate content behind hover). -
+Respect `prefers-reduced-motion` with an intentional static or
+minimal-fade path. - Avoid scroll hijacking. - Prevent layout shifts
+(CLS) and unexpected horizontal scrolling (use `overflow-x: clip` rather
+than `overflow: hidden` when sticky sections are present). - Maintain
+smooth frame pacing on mobile devices.
+
+Recommended motion tools when suitable: - GSAP + ScrollTrigger (and Flip
+for cross-section shared elements) for scroll narratives and precise
+timelines. - Framer Motion for React state-driven transitions and layout
+animation. - SVG masks and CSS `clip-path` for lightweight organic
+edges, portals, and aperture panels. - WebGL shaders and custom GLSL
+when pixel displacement, liquid edges, or textured transitions earn the
+complexity. - Theatre.js when multi-track camera, lighting, and UI
+keyframes benefit from visual choreography. - Lenis for carefully
 controlled smooth scrolling, only when it does not undermine native
 scrolling, accessibility, or performance. - React Bits for selected
 effects such as Split Text, Text Pressure, Magnet, and portrait tilt.
@@ -315,6 +351,9 @@ Use selectively, inspect implementation quality, and do not turn every
 heading or button into an effect. - Barba.js for page transitions only
 when the routing architecture supports it cleanly. Do not fight the
 framework's router.
+
+Do not force every library into every project. Select technologies based
+on the actual experience being built.
 
 Respect `prefers-reduced-motion`. Provide a meaningful reduced-motion
 experience, not merely a blanket CSS override that breaks layout. Avoid
@@ -330,6 +369,12 @@ For visually expressive frontend projects, consider a meaningful
 permission to force WebGL into every project. The layer should add
 spatial depth, storytelling, product understanding, or tactile feedback.
 
+When real 3D is selected, eliminate cheap-looking, generic 3D assets
+(blocky primitives, flat plastic shading, floating shadows, square
+particles, blown-out bloom) by following **Section 22
+(`cinematic-3d-art-direction`)** and
+[`references/cinematic-3d-art-direction.md`](./references/cinematic-3d-art-direction.md).
+
 Potential uses: - Hero depth and layered foreground/background. -
 Scroll-linked depth across normal content sections. - Product or object
 presentation. - Environmental transitions. - Interactive cursor or
@@ -342,26 +387,55 @@ harder, or consume resources without a clear payoff.
 ### 6.2 Preferred tools
 
 -   Three.js or React Three Fiber for real 3D scenes.
--   GSAP ScrollTrigger for coordinated scroll choreography.
--   CSS transforms for lightweight depth and perspective.
+-   Drei utilities (`Environment`, `Lightformer`, `ContactShadows`,
+    `RoundedBox`, `MeshTransmissionMaterial`, `PerformanceMonitor`,
+    `AdaptiveDpr`) for calibrated studio lighting, shadows, and adaptive
+    quality.
+-   Postprocessing effects (`@react-three/postprocessing`) selectively
+    for HDR bloom, calibrated depth of field, and filmic color grading.
+-   WebGL shaders and custom GLSL for GPU particles, material shaders,
+    or depth-map photo reliefs when earned.
+-   Procedural geometry and PBR materials (`MeshStandardMaterial`,
+    `MeshPhysicalMaterial`) built from beveled, modular components and
+    instanced arrays.
+-   GSAP ScrollTrigger for coordinated scroll choreography, and
+    Theatre.js where multi-track cinematic camera/lighting choreography
+    is useful.
+-   CSS transforms and SVG masks for lightweight depth and perspective.
 -   OGL only when a small custom shader genuinely earns its complexity.
 -   Existing assets and libraries before commissioning or generating
     unnecessary 3D models.
 
 Do not add a new GLB/model when a carefully composed CSS, SVG, image, or
-library-based solution is enough. Do not use physics simulations, liquid
-effects, or heavy shader stacks as default decoration.
+library-based solution is enough. Do not force every library into every
+project. Do not use physics simulations, liquid effects, or heavy shader
+stacks as default decoration.
 
 ### 6.3 Performance and fallbacks
 
--   Lazy-load non-critical 3D scenes.
+-   Lazy-load non-critical 3D scenes (intersection-aware dynamic
+    imports).
 -   Dynamically import expensive modules.
--   Cap device pixel ratio.
--   Reduce particle counts and shader complexity on weaker devices.
+-   Implement adaptive rendering quality (cap device pixel ratio and
+    step down postprocessing, shadow maps, and transmission passes via
+    runtime frame monitoring).
+-   Enforce GPU-aware particle limits (tier counts across desktop,
+    laptop, and mobile; move drift to GPU shaders).
+-   Use texture compression (KTX2/Basis Universal or sized WebP) and
+    mesh compression (Draco/Meshopt) for external `.glb` models.
+-   Use instanced rendering (`InstancedMesh`) for repeated architectural
+    or environmental objects to keep draw calls low.
+-   Keep postprocessing efficient (single merged composer, selective HDR
+    bloom, disable heavy DoF/composer passes on mobile and low-tier
+    GPUs).
 -   Pause rendering when the scene is offscreen or the page is hidden.
 -   Avoid unnecessary continuous render loops.
--   Dispose geometries, materials, textures, and event listeners.
--   Provide a static or CSS fallback when WebGL is unavailable.
+-   Dispose geometries, materials, textures, render targets, and event
+    listeners cleanly on unmount.
+-   Provide a static, CSS, or art-directed mobile fallback when WebGL is
+    unavailable or on lower-end GPUs.
+-   Provide a reduced-motion alternative (frozen high-craft frame or
+    static photography) under `prefers-reduced-motion`.
 -   Never make essential content dependent on a successful WebGL
     context.
 -   Test GPU memory, CPU use, frame pacing, and mobile thermals.
@@ -487,15 +561,24 @@ Avoid dependency sprawl and multiple libraries solving the same problem.
 Performance is part of design quality. - Establish a performance budget
 appropriate to the product. - Optimize the critical rendering path. -
 Split routes and defer non-critical code. - Lazy-load below-the-fold
-imagery and heavy scenes. - Use responsive images and modern formats. -
-Set image dimensions to prevent layout shift. - Avoid unnecessary
-client-side JavaScript. - Minimize rerenders and expensive
-calculations. - Avoid large synchronous tasks on the main thread. - Use
-transforms and opacity for animation where possible. - Avoid unbounded
-particle systems and continuously running canvases. - Clean up
-observers, listeners, timers, and WebGL resources. - Test on mid-range
-hardware and throttled networks. - Inspect bundle size and Core Web
-Vitals when tools are available.
+imagery and heavy 3D scenes. - Use responsive images and modern formats
+(and KTX2/Basis Universal or sized WebP texture compression plus
+Draco/Meshopt mesh compression for 3D assets). - Set image dimensions to
+prevent layout shift. - Avoid unnecessary client-side JavaScript. -
+Minimize rerenders and expensive calculations. - Avoid large synchronous
+tasks on the main thread. - Use transforms, opacity, and GPU-composited
+`clip-path` for animation where possible. - Implement adaptive rendering
+quality (capped DPR and tiered shadow/shader/postprocessing complexity)
+so desktop, mobile, and lower-end GPUs stay responsive. - Enforce
+GPU-aware particle limits and use instanced rendering (`InstancedMesh`)
+for repeated 3D objects. - Keep postprocessing efficient (single merged
+pass, selective bloom, disabled DoF/composer on low-tier devices). -
+Provide deliberate mobile fallback experiences and reduced-motion
+alternatives. - Avoid unbounded particle systems and continuously
+running canvases. - Clean up observers, listeners, timers, GSAP
+contexts, and WebGL resources (geometries, materials, textures, render
+targets). - Test on mid-range hardware and throttled networks. - Inspect
+bundle size and Core Web Vitals when tools are available.
 
 Do not optimize by blindly removing all visual quality. Profile first,
 then target the actual bottleneck.
@@ -660,7 +743,13 @@ checked.
 -   [ ] No new console errors.
 -   [ ] No TypeScript errors.
 -   [ ] No broken imports or missing assets.
--   [ ] No memory leaks from listeners, observers, or 3D resources.
+-   [ ] No memory leaks from listeners, observers, GSAP contexts, or 3D
+    resources (geometries, materials, textures, render targets).
+-   [ ] Section transitions are reversible, interruptible, free of
+    scroll hijacking, and degrade cleanly under `prefers-reduced-motion`.
+-   [ ] If 3D is used, geometry, materials, shadows, particles, and
+    postprocessing meet Section 22 quality and adaptive GPU-tier
+    budgets, with a verified static/mobile fallback.
 -   [ ] Build and relevant tests pass.
 -   [ ] Performance has been checked on realistic hardware.
 -   [ ] Existing functionality has not regressed.
@@ -737,20 +826,29 @@ implementation.
 
 ## STEP 2: CREATIVE DIRECTION
 
-Create a project-specific design thesis. Decide: - The visual metaphor
-or concept, if one helps. - The product's emotional tone. - Typography
-system. - Color palette and semantic tokens. - Surface and material
-language. - Grid, spacing, and layout rhythm. - Image and graphic
-direction. - Interaction language. - Motion language. - Whether
-3D/parallax adds genuine value. - How the design changes on mobile.
+Follow the 7-step Pre-Implementation Agent Decision Protocol
+(Section 23) before coding. Create a project-specific design thesis and
+decide: - The product, audience, visual metaphor, and emotional tone. -
+Typography system. - Color palette and semantic tokens. - Surface and
+material language. - Grid, spacing, and layout rhythm. - Image and
+graphic direction. - Interaction language. - Section relationships and
+natural transition opportunities (`section-transition-direction`,
+Section 21): select only the specific techniques (from 01–07) that serve
+narrative continuity—never force all seven onto one site. - Motion
+language. - Whether 3D actually adds genuine value, and if so, which
+production techniques (from 01–09 in `cinematic-3d-art-direction`,
+Section 22) fit the materials, lighting, geometry, and rendering plan. -
+Explicit performance budget and mobile/reduced-motion fallbacks. - How
+the design recomposes on mobile.
 
 Do not default to blue-purple gradients, glass cards, glowing borders,
-giant blobs, generic dashboard tiles, or a dark theme. Do not copy a
-reference literally. Extract its design principles and create a coherent
-identity for this product.
+giant blobs, generic dashboard tiles, cheap faceted 3D primitives, or a
+dark theme. Do not copy a reference literally. Extract its design
+principles and create a coherent identity for this product.
 
-Before implementing, state the design thesis and the most important
-trade-offs in a concise plan.
+Before implementing, state the design thesis, selected (and rejected)
+transition/3D techniques, performance budget, and key trade-offs in a
+concise plan.
 
 ## STEP 3: DESIGN THE REAL USER JOURNEY
 
@@ -791,35 +889,61 @@ Every visible control must have a verified behavior. If a backend action
 is unavailable, do not pretend it succeeded. Provide a truthful disabled
 or explanatory state.
 
-## STEP 6: MOTION AND INTERACTION
+## STEP 6: MOTION, SECTION TRANSITIONS, AND INTERACTION
 
-Make the interface feel responsive and tactile: - Use origin-based
-transitions. - Use small, purposeful hover and press feedback. - Use
-stagger only to support hierarchy. - Use squash/stretch sparingly. -
-Keep transitions interruptible. - Make state changes clear. - Avoid
-delaying user actions. - Use GSAP/ScrollTrigger, Framer Motion, Lenis,
-Barba, or React Bits only when each tool has a clear role. - Avoid
-overlapping animation systems. - Respect reduced-motion preferences.
+Treat section transitions as core art direction (Section 21,
+`section-transition-direction`) and make interactions feel responsive
+and tactile: - Connect related sections intentionally (choose only what
+fits from Animated Edges, Fullscreen Takeover, Seamless Blend,
+Typography Zoom, Expanding Panel, Push-back Effect, or Shared Elements;
+use clean spacing for ordinary utility boundaries). - Prefer
+scroll-linked (`scrub`) animations when driven by scrolling. - Keep
+every animation interruptible and reversible. - Use origin-based
+transitions, calibrated easing/timing, and restrained stagger (fade
+grouped overlapping elements together). - Use squash/stretch sparingly.
+- Support touch, mouse, and keyboard equally; never trap focus or rely
+on hover alone. - Avoid scroll hijacking, layout shifts (CLS), and
+horizontal overflow (use `overflow-x: clip` where sticky sections
+exist). - Select tools deliberately: CSS/SVG masks and `clip-path`,
+GSAP + ScrollTrigger/Flip, Framer Motion, WebGL/GLSL, Theatre.js,
+Lenis, Barba, or React Bits only when each has a clear non-overlapping
+role. - Respect `prefers-reduced-motion` with a complete usable
+fallback.
 
-Do not animate every element. Motion must communicate something.
+Do not animate every element. Motion must communicate a relationship or
+state change.
 
-## STEP 7: 3D AND PARALLAX
+## STEP 7: CINEMATIC 3D AND PARALLAX
 
-Evaluate 3D as part of the creative direction.
+Evaluate whether 3D genuinely improves the experience before adding
+WebGL.
 
-If it improves the experience: - Use Three.js / React Three Fiber for
-actual spatial scenes. - Use CSS perspective for lightweight depth. -
-Use GSAP ScrollTrigger for controlled scroll narratives. - Use a small
-number of meaningful depth layers. - Consider subtle parallax in the
-hero and selected normal sections. - Consider optional mobile gyroscope
-input only with explicit permission and a complete fallback. - Lazy-load
-expensive scenes. - Cap pixel ratio and particle counts. - Pause
-offscreen rendering. - Dispose GPU resources. - Provide a static
-fallback. - Keep essential content independent of WebGL.
+If 3D is warranted, apply **Section 22 (`cinematic-3d-art-direction`)**
+to deliver production-quality scenes rather than generic AI primitives:
+- Use Three.js / React Three Fiber, Drei utilities, procedural geometry
+and PBR materials, custom GLSL, Theatre.js, and postprocessing only
+where each earns its cost. - Select only the concepts needed from
+silhouette-calibrated geometry, bevel + subdivision, procedural
+component modeling, calibrated PBR maps + studio IBL, realistic glass
+transmission, selective HDR emissive lighting, grounded soft/contact
+shadows, GPU-budgeted particles, and calibrated DoF + selective bloom +
+ACESFilmic color grading. - Use CSS perspective/masks for lightweight
+depth when full WebGL is unnecessary. - Use GSAP ScrollTrigger for
+coordinated scroll narratives and subtle parallax across selected
+sections. - Consider optional mobile gyroscope input only with explicit
+permission and a complete fallback. - Engineer performance from line
+one: lazy-load scenes, implement adaptive rendering quality and capped
+DPR, enforce GPU-aware particle limits, use texture/mesh compression
+(KTX2/Draco), use `InstancedMesh` for repeated geometry, keep
+postprocessing efficient and tier-gated, pause offscreen/hidden
+rendering, dispose all GPU resources, and provide art-directed
+mobile/static/reduced-motion fallbacks. - Keep essential content and
+controls independent of WebGL.
 
-Do not add a heavy scene just to satisfy a 3D requirement. Do not create
-unnecessary GLB assets, physics simulations, or liquid shaders. A
-technically restrained scene with excellent composition is the target.
+Do not add a heavy scene just to satisfy a 3D requirement. Do not leave
+unbeveled boxes, flat plastic materials, floating ungrounded shadows,
+square particles, or blown-out bloom. A technically restrained,
+well-crafted scene is the target.
 
 ## STEP 8: RESPONSIVE RECOMPOSITION
 
@@ -827,18 +951,24 @@ Do not simply stack desktop columns.
 
 For mobile: - Reconsider hierarchy and content order. - Simplify
 navigation. - Replace hover interactions. - Adjust typography and line
-length. - Rework sticky sections. - Reduce parallax and 3D complexity. -
-Preserve the product's visual identity. - Prevent overflow and content
-clipping. - Test real touch interactions.
+length. - Rework sticky sections and shorten or simplify pinned section
+transitions. - Reduce parallax, particle counts, postprocessing, and 3D
+complexity (or swap to the art-directed static fallback). - Preserve the
+product's visual identity. - Prevent overflow and content clipping. -
+Test real touch interactions.
 
 ## STEP 9: PERFORMANCE AND ACCESSIBILITY
 
 Check: - Initial load and route-level code splitting. - Image
-optimization and layout shift. - JavaScript bundle and unnecessary
-dependencies. - Main-thread work and animation performance. - WebGL/GPU
-memory and lifecycle. - Keyboard navigation. - Focus visibility. -
-Semantic labels. - Contrast. - Reduced motion. - Zoom and text
-resizing. - Mobile network and mid-range hardware behavior.
+optimization, texture/mesh compression, and zero layout shift. -
+JavaScript bundle and unnecessary dependencies. - Main-thread work,
+compositor-safe animation, and scroll transition smoothness. - WebGL/GPU
+memory, adaptive quality tiering, draw calls, particle caps, and
+resource disposal lifecycle. - Keyboard navigation and focus visibility
+(including across pinned or shared-element transitions). - Semantic
+labels. - Contrast (including over photographic takeovers and blended
+seams). - Reduced motion. - Zoom and text resizing. - Mobile network and
+mid-range/low-end GPU behavior.
 
 Profile actual problems before optimizing. Do not trade away usability
 for visual effects.
@@ -848,11 +978,14 @@ for visual effects.
 Run the app. Inspect it.
 
 Test: - Every route. - Every visible button and link. - Every menu,
-modal, tab, form, and input. - Loading, empty, success, error, and
-disabled states. - Keyboard-only interaction. - Reduced-motion
-behavior. - Mobile touch behavior. - Desktop, tablet, and narrow mobile
-widths. - Browser console and terminal output. - Typecheck, lint, tests,
-and production build where available.
+modal, tab, form, and input. - Every section transition scrolling
+forward, scrolling backward, interrupted mid-flight, and via keyboard
+Tab/anchor links. - Every 3D scene's loading state, offscreen pause,
+mobile tier/fallback, and WebGL-unavailable fallback. - Loading, empty,
+success, error, and disabled states. - Keyboard-only interaction. -
+Reduced-motion behavior. - Mobile touch behavior. - Desktop, tablet, and
+narrow mobile widths. - Browser console and terminal output. -
+Typecheck, lint, tests, and production build where available.
 
 Fix the root cause of each issue. Re-test after fixes.
 
@@ -860,21 +993,27 @@ Fix the root cause of each issue. Re-test after fixes.
 
 Review the result like a strict creative director: - Does it look
 specific to this product? - Is the primary action immediately
-understandable? - Does the hierarchy work without animation? - Is every
-effect earning its place? - Is the typography distinctive but
-readable? - Is the content real and useful? - Are there too many cards,
-borders, gradients, or pills? - Does mobile feel intentionally
-designed? - Does the experience remain fast? - Can a keyboard user
-complete the main workflow? - Do all visible controls actually work?
+understandable? - Does the hierarchy work without animation? - Do
+section transitions feel like connected scenes rather than stacked
+blocks or a gimmick showcase? - If 3D is present, does it read as
+production-grade craft (materials, bevels, shadows, lighting, color
+grading) rather than cheap geometry? - Is every effect earning its
+place? - Is the typography distinctive but readable? - Is the content
+real and useful? - Are there too many cards, borders, gradients, or
+pills? - Does mobile feel intentionally designed? - Does the experience
+remain fast on mid-range and mobile GPUs? - Can a keyboard user complete
+the main workflow? - Do all visible controls actually work?
 
 If the answer is no, refine before declaring completion.
 
 ## FINAL RESPONSE FORMAT
 
-Report: - Design direction chosen. - Main UX improvements. - Main
-components and flows implemented. - Motion/3D decisions and fallbacks. -
-Responsive and accessibility work. - Tests actually run and their
-results. - Remaining issues or limitations.
+Report: - Design direction chosen. - Section transition and 3D decisions
+(including what was intentionally omitted and why). - Main UX
+improvements. - Main components and flows implemented. - Performance
+budget, adaptive quality tiers, and static/mobile/reduced-motion
+fallbacks. - Responsive and accessibility work. - Tests actually run and
+their results. - Remaining issues or limitations.
 
 Be precise. Do not claim unverified success.
 
@@ -1217,3 +1356,264 @@ A visual effect must never break a real task. A mobile layout must never
 be sacrificed for a desktop composition. A reference image is
 inspiration for composition and treatment, not permission to ignore
 accessibility or usability.
+
+## 21. Module: `section-transition-direction` (Cinematic Section Transitions)
+
+Section transitions are a core part of website art direction. Adjacent
+sections should feel like **connected scenes in a continuous visual
+experience**, not independent horizontal rectangles stacked vertically.
+All rules in this module operate strictly under Section 20's priority
+order.
+
+For full React/TypeScript, GSAP `ScrollTrigger`/`Flip`, Framer Motion,
+SVG mask, and GLSL code patterns, consult
+[`references/section-transition-direction.md`](./references/section-transition-direction.md).
+
+### 21.1 The 7 section transition techniques
+
+Select only the techniques (typically 1–3 per site) that genuinely
+express the narrative or functional relationship between adjacent
+sections. Ordinary utility sections should transition with clean spacing
+and surface hierarchy alone.
+
+1.  **01. Animated Edges**: Replace straight horizontal dividers with
+    organic or material-driven boundaries—bubble morphs, pixel
+    displacement, liquid edges, or crisp diagonal reveals—using SVG
+    masks, CSS `clip-path`, or localized Canvas/WebGL shaders. The edge
+    geometry must match the section's visual identity, keep decorative
+    layers `aria-hidden="true"`, reserve safe padding so content never
+    collides with the curve, and avoid full-document SVG displacement
+    filters that drop mobile FPS.
+2.  **02. Fullscreen Takeover**: An image, video, or visual focal
+    element inside Section A expands smoothly during scrolling until it
+    occupies the full viewport (`100vw × 100svh`), becoming Section B's
+    hero or background with uninterrupted continuity. Animate
+    compositor-friendly `clip-path: inset(... round ...)` or `transform:
+    scale()` rather than `width`/`height`, keep pin distance concise
+    (`+=65%` to `+=115%`), maintain focal framing, and ramp a localized
+    contrast scrim before revealing Section B's copy.
+3.  **03. Seamless Blend**: Dissolve section seams through gradual
+    visual blending—cloud-like masks, atmospheric mist overlays, eased
+    multi-stop `oklch` fades (6–8 stops to eliminate banding), shared
+    grain/texture continuity, and lighting temperature shifts. Avoid
+    abrupt cuts and gratuitous animation; protect text contrast across
+    blended zones.
+4.  **04. Typography Zoom**: Oversized display typography expands on
+    scroll so individual bold letterforms become optical masks or
+    portals revealing the next section's background. Use GSAP +
+    ScrollTrigger with SVG `<mask>` knockouts locked onto a **solid
+    filled glyph stem or junction** (where black glyph ink punches a
+    transparent hole through the white matte—never an opaque empty
+    counter), dissolve the matte once the portal clears the viewport to
+    prevent GPU raster blowup, refresh triggers after
+    `document.fonts.ready`, preserve a single semantic heading for
+    screen readers and reduced-motion views, and add a localized scrim
+    to guarantee readability before revealing Section B's copy.
+5.  **05. Expanding Panel**: Preview the upcoming section inside a
+    bounded aperture/panel and expand it smoothly into the next
+    full-screen scene—supporting image, video, shader texture, or
+    background transitions. Keep inner media pre-sized to target
+    dimensions behind an expanding `clip-path: inset(...)` (or use FLIP
+    / `layoutId` for click-triggered panels), pause offscreen video via
+    `IntersectionObserver`, and widen the initial aperture on narrow
+    mobile so previews remain legible.
+6.  **06. Push-back Effect**: As the incoming section glides up over the
+    viewport, the outgoing section gradually scales down (`0.92–0.96`)
+    and darkens via a GPU-composited tinted scrim overlay
+    (`opacity: 0 → 0.45`) to create cinematic spatial depth without
+    disorienting perspective tilts or motion sickness. Always use
+    `overflow-x: clip` (never `overflow: hidden`) on ancestors of sticky
+    sections, disable sticky cleanly in `prefers-reduced-motion`, ensure
+    tall sections scroll naturally before receding, and cap consecutive
+    push-back chapters at 2–3.
+7.  **07. Shared Elements**: Concrete domain visuals—images, cards,
+    products, and hardware mockups—travel across section boundaries or
+    from gallery overview into a full-screen product experience. Use
+    GSAP `Flip.fit()` + `ScrollTrigger` on a dedicated sibling layer
+    with uniform-aspect anchor slots (avoiding imperative React DOM
+    reparenting and non-uniform image squish, rebuilding Flip on
+    debounced resize) for scroll-driven travel, or Framer Motion
+    `<LayoutGroup>` + `layoutId` for state/route-driven product
+    expansion. Scale media containers without warping live typography,
+    and enforce a full dialog focus trap, body scroll lock, `Escape`
+    dismissal, and focus restoration on interactive expansions.
+
+### 21.2 Motion direction rules
+
+Every transition implementation must obey these nine principles:
+
+-   Communicate a clear relationship between Section A and Section B.
+-   Prefer scroll-linked (`scrub`) animation when driven by scrolling.
+-   Make every animation interruptible and reversible.
+-   Use physically grounded easing, timing, and restrained stagger (fade
+    grouped overlapping elements together).
+-   Support touch, mouse, and keyboard interactions equally.
+-   Respect `prefers-reduced-motion` with a complete, visible static or
+    minimal-fade path (never leave elements stuck at `opacity: 0`).
+-   Avoid scroll hijacking.
+-   Prevent layout shifts (CLS) and unexpected horizontal scrolling.
+-   Maintain smooth performance on mobile devices (shorten pins, avoid
+    heavy full-screen filters, avoid permanent idle `will-change`).
+
+### 21.3 Section transition implementation contract
+
+For every chosen transition, define before coding: 1. Boundary
+(Section A → Section B) and visual relationship. 2. Selected technique
+(`01`–`07`). 3. Driver (scroll-scrubbed vs. interactive trigger). 4.
+Compositor-safe animated properties. 5. Interruptibility and reverse
+behavior. 6. Mobile recomposition (`100svh`, touch, overflow safety). 7.
+`prefers-reduced-motion` path. 8. Cleanup lifecycle (`gsap.matchMedia` /
+`gsap.context` / observers) and QA checks.
+
+## 22. Module: `cinematic-3d-art-direction` (Cinematic 3D Quality Engineering)
+
+The purpose of this module is to **eliminate cheap-looking, generic 3D
+assets** (razor-sharp unbeveled boxes, visibly faceted default spheres,
+flat plastic materials, floating ungrounded shadows, square billboard
+particles, and radioactive all-surface bloom) and establish production
+craft standards whenever 3D genuinely improves a web experience. All
+rules operate under Section 16.2 (3D must come from real visual
+material) and Section 20's priority order.
+
+For full Three.js / React Three Fiber, Drei, GLSL, postprocessing,
+texture compression, PBR calibration, and GPU tier budget patterns,
+consult
+[`references/cinematic-3d-art-direction.md`](./references/cinematic-3d-art-direction.md).
+
+### 22.1 The 9 cinematic 3D technical concepts
+
+Select only the concepts required by the scene's art direction and
+performance budget:
+
+1.  **01. Low-poly vs High-quality Geometry**: Control polygon density,
+    faceted vs. smooth shading, and silhouette quality. Spend vertex
+    budget on curved silhouettes (`32–64` radial segments on hero
+    profiles) rather than subdivided flat walls; use flat-shaded
+    low-poly only when deliberately art-directed, never as accidental
+    default primitive faceting.
+2.  **02. Bevel + Subdivision**: Round sharp mathematical 90° edges so
+    objects catch realistic rim specular highlights instead of looking
+    blocky and plastic. Use `RoundedBoxGeometry` / Drei `<RoundedBox>`,
+    `ExtrudeGeometry` (`bevelEnabled`, `bevelSegments: 3–5`), and spline
+    `LatheGeometry` while calibrating bevel radius to preserve
+    intentional crisp design details.
+3.  **03. Procedural Modeling**: Build believable environments,
+    architecture, props, hardware, and landscapes programmatically from
+    modular physical sub-components (plinths, mullions, ribs, brackets,
+    chamfered rings, FBM heightfields) instead of placeholder boxes. Use
+    `THREE.InstancedMesh` for repeated elements to keep draw calls low.
+4.  **04. PBR Materials**: Use Physically Based Rendering
+    (`MeshStandardMaterial` / `MeshPhysicalMaterial`) with calibrated
+    albedo (never pure `#000000` or `#ffffff`), `roughnessMap` for
+    surface imperfections and grain variation, binary dielectric vs.
+    metallic `metalness` calibration, `normalMap` / `aoMap`, and a
+    calibrated IBL `<Environment>` (aimed `<Lightformer>` studio rig or
+    compressed HDRI) so wood, stone, brushed metal, and fabric react
+    believably to light.
+5.  **05. Glass Transmission**: Render transparent glass and optics with
+    beveled silhouettes, physical refraction (`ior: 1.45–1.52`),
+    `thickness`, subtle `roughness`, `attenuationColor`, and reflections
+    via `MeshPhysicalMaterial` or bounded `<MeshTransmissionMaterial>`
+    (`samples: 4–6`, `resolution: 256–512`, whisper-subtle
+    `chromaticAberration <= 0.03`, omitting opaque `castShadow` on clear
+    glass shells). Fall back to single-pass specular glaze on
+    mobile/low-tier GPUs.
+6.  **06. Emissive Lighting**: Create realistic glowing windows, signs,
+    and practical light fixtures with HDR emissive materials
+    (`emissiveIntensity > 1`, `toneMapped={false}`) paired with
+    motivated short-range `decay={2}` fill light where needed. Keep
+    `ambientLight` / `hemisphereLight` subordinate, calibrate
+    `ACESFilmicToneMapping` exposure (`0.9–1.15`), and trigger
+    `invalidate()` for live HTML lighting controls when
+    `frameloop="demand"` is active.
+7.  **07. Soft Shadows**: Ground every object visually so nothing
+    appears to float. Use tightly bounded directional shadow camera
+    frustums (`PCFSoftShadowMap`, tuned `bias` and `normalBias`), baked
+    or bounded `<ContactShadows>` (`frames={1}` mounted inside
+    `<Suspense>` after static geometry resolves), and ambient occlusion
+    (`aoMap` or desktop-only `N8AO`) tinted naturally to the
+    environment.
+8.  **08. Particle Systems**: Craft atmospheric snow, dust motes, rain
+    streaks, or sparks using single-draw-call `THREE.Points` + custom
+    GLSL shaders (or `InstancedMesh`), spec-compliant `smoothstep`
+    (`edge0 < edge1`) soft radial falloff (never hard squares),
+    `#include <colorspace_fragment>`, GPU-side vertex drift, subtle
+    meaningful pointer interaction, and strict GPU-tier count budgets
+    (desktop `<= 1,000` [up to `1,500` if hero], laptop `<= 450`, mobile
+    `<= 150`, frozen or omitted under reduced motion).
+9.  **09. Depth of Field + Bloom + Color Grading**: Establish cinematic
+    visual hierarchy with calibrated focal depth and gentle background
+    bokeh (desktop high-tier only; never blur the hero subject or UI
+    text), strictly selective HDR bloom (`mipmapBlur`,
+    `luminanceThreshold={1.0}`, `intensity: 0.35–0.7`) affecting only
+    emissive light sources, and coherent ACESFilmic tone mapping +
+    subtle grading via keyed `<EffectComposer>` branches without
+    double-tone-mapping.
+
+### 22.2 3D performance engineering and technology discipline
+
+Select only the libraries required by the scene (Three.js / React Three
+Fiber, Drei utilities, `@react-three/postprocessing`, custom GLSL,
+GSAP + ScrollTrigger, Theatre.js, procedural geometry/materials)—never
+force every library into every project.
+
+Every production 3D implementation must enforce: - Intersection-aware
+lazy loading (`React.lazy` / dynamic import) with a zero-flash static
+fallback layered underneath until scene ready. - Adaptive rendering
+quality (`PerformanceMonitor` with tier-derived non-oscillating DPR
+capped `<= 2` desktop / `<= 1.25` mobile). - GPU-aware particle limits.
+- Texture compression (KTX2/Basis Universal or sized WebP) and mesh
+compression (Draco/Meshopt). - Instanced rendering (`InstancedMesh`) for
+repeated objects. - Efficient, tier-gated postprocessing (disabled on
+low-tier GPUs). - Deliberate mobile, `webglcontextlost`, and
+WebGL-unavailable static/CSS fallback experiences. - StrictMode-safe
+WebGL resource disposal (`geometry`, `material`, `texture`, render
+targets, event listeners) and offscreen/hidden tab render pausing. -
+Meaningful `prefers-reduced-motion` static frame (with `invalidate()`
+for interactive HTML controls) or image alternatives.
+
+### 22.3 3D scene art direction contract
+
+Before coding any 3D scene, document: 1. Value justification over
+photography/CSS. 2. Selected concepts (`01`–`09`) and omitted concepts.
+3. Geometry, bevel, procedural/instancing, and PBR/IBL plan. 4. Lighting
+ratios, emissive practicals, and shadow grounding. 5. Postprocessing and
+tone-mapping pipeline. 6. High/Medium/Low GPU tier budget. 7. Static,
+mobile, and reduced-motion fallbacks. 8. Disposal and verification plan.
+
+## 23. Pre-Implementation Agent Decision Protocol (Motion & 3D)
+
+Before implementing cinematic section transitions or 3D scenes, execute
+these seven decision steps in order and record the concise result in
+Phase B:
+
+1.  **Understand product, audience, and visual identity**: Define the
+    visual thesis, emotional tone, and real user task.
+2.  **Identify section relationships and natural transition
+    opportunities**: Map Section A → Section B pairs and mark which
+    boundaries earn cinematic continuity vs. clean static spacing.
+3.  **Choose appropriate transition techniques**: Select only the exact
+    techniques from Section 21 (`01`–`07`) that strengthen narrative
+    continuity (usually 1–3 per page). Explicitly reject transitions
+    that add gimmickry or friction.
+4.  **Determine whether 3D actually adds value**: Apply the 3D Value
+    Gate (Sections 6.1, 16.2, 22). If photography, CSS depth, or SVG
+    masks tell the story better and faster, choose 2D deliberately.
+5.  **Select materials, lighting, geometry, and rendering techniques**:
+    When 3D earns its place, pick only the needed concepts from Section
+    22 (`01`–`09`) and choose the minimal technology stack without
+    library overlap.
+6.  **Establish a performance budget**: Define desktop/mobile DPR caps,
+    triangle/draw-call/particle limits, compression strategy,
+    postprocessing tiering, mobile fallback, and `prefers-reduced-motion`
+    behavior before writing code.
+7.  **Implement and test the complete experience**: Build in vertical
+    slices with full cleanup, then verify forward/reverse scroll,
+    keyboard/touch access, reduced motion, narrow mobile (`100svh`, zero
+    horizontal overflow), WebGL fallback, console cleanliness, and
+    build/typecheck commands.
+
+Do not use all seven transitions or all nine 3D techniques
+indiscriminately. Restraint and craft coherence distinguish cinematic
+direction from generic AI spectacle.
+

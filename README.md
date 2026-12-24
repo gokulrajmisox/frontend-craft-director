@@ -1,13 +1,13 @@
 # Frontend Craft Director
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-111111?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.1.0-111111?style=flat-square)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat-square)](./LICENSE)
 [![Format: Markdown Skill](https://img.shields.io/badge/format-Markdown%20Skill-111111?style=flat-square)](./skill.md)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-111111?style=flat-square)](#project-structure)
 
-**A production-grade frontend engineering and creative direction skill that teaches AI coding agents to build distinctive, accessible, responsive, high-performance interfaces without generic AI-generated design patterns.**
+**A production-grade frontend engineering and creative direction skill that teaches AI coding agents to build distinctive, cinematic, accessible, responsive, high-performance interfaces without generic AI-generated design patterns.**
 
-Frontend Craft Director gives coding agents an explicit standard for creative direction, product-first UI engineering, photography-led composition, purposeful 3D/parallax, motion systems, interaction completeness, responsive recomposition, accessibility, performance, and real QA.
+Frontend Craft Director gives coding agents an explicit standard for creative direction, product-first UI engineering, photography-led composition, cinematic section transitions (`section-transition-direction`), production-grade 3D art direction (`cinematic-3d-art-direction`), interaction completeness, responsive recomposition, accessibility, performance, and real QA.
 
 ---
 
@@ -15,26 +15,34 @@ Frontend Craft Director gives coding agents an explicit standard for creative di
 
 Most AI coding agents default to the same recognizable frontend template:
 
-- Repetitive card grids and rounded rectangles for every section.
+- Repetitive card grids and rounded rectangles stacked abruptly with no scene continuity.
 - Generic blue-purple gradients and heavy glassmorphism on every surface.
-- Decorative 3D objects, blobs, and glows with no connection to the product.
+- Cheap-looking, blocky 3D primitives, floating shadows, and blown-out bloom with no connection to the product.
 - Buttons, forms, and menus that look finished but lack real state or fail silently.
 - Desktop layouts simply shrunk onto mobile viewports with horizontal overflow.
 - Missing keyboard navigation, focus indicators, and reduced-motion support.
 - Claims that work is "done" without verifying routes, controls, or builds.
 
-**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single canonical skill file ([`skill.md`](./skill.md)) covering workflow, visual thesis, design tokens, 20 interaction contracts, responsive behavior, website-wide hygiene, and a strict priority hierarchy when requirements conflict.
+**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, and a strict priority hierarchy when requirements conflict.
 
 ---
 
 ## What's included
 
 ### Creative & Art Direction
-- Visual thesis definition before writing UI code.
+- Visual thesis definition and 7-step pre-implementation agent decision protocol before writing UI code.
 - Product-specific palettes derived from brand meaning or photography (no template leakage).
 - Deliberate typography hierarchy, scale, tabular/slashed-zero numerals, and optical quote alignment.
 - Photography-led hero composition with foreground masking and tonal halftone texture.
-- Material-derived 3D and depth rules (no random floating geometry).
+
+### Cinematic Motion & Section Transitions (`section-transition-direction`)
+- **7 section transition techniques** ([`references/section-transition-direction.md`](./references/section-transition-direction.md)): Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-back Effect, and Shared Elements.
+- **9 binding motion direction rules:** scroll-linked preference, interruptibility/reversibility, relationship storytelling, calibrated easing/stagger, full keyboard/touch/mouse support, `prefers-reduced-motion`, zero scroll hijacking, zero CLS/overflow, and mobile smoothness.
+- Practical React/TypeScript, GSAP `ScrollTrigger`/`Flip`, Framer Motion `layoutId`, SVG mask, and GLSL patterns.
+
+### Production 3D Art Direction (`cinematic-3d-art-direction`)
+- **9 production 3D technical concepts** ([`references/cinematic-3d-art-direction.md`](./references/cinematic-3d-art-direction.md)): Low-poly vs High-quality Geometry, Bevel + Subdivision, Procedural Modeling, PBR Materials + Studio IBL, Glass Transmission, Emissive Lighting, Soft/Contact Shadows, GPU Particle Systems, and Depth of Field + Selective Bloom + ACESFilmic Color Grading.
+- Material-derived 3D discipline (no random floating geometry) and strict bad-vs-good visual quality gates.
 
 ### Engineering & Interaction Quality
 - Five-phase execution workflow: inspect → define → foundation → vertical slices → verify.
@@ -45,10 +53,10 @@ Most AI coding agents default to the same recognizable frontend template:
 ### Responsive, Accessible & Performant
 - Mobile-first recomposition rather than desktop shrinkage, including `svh`-aware layouts and safe areas.
 - Keyboard navigation, visible focus rings, ARIA semantics, contrast, and `prefers-reduced-motion` support.
-- Performance budgets, lazy-loaded scenes, capped pixel ratio, GPU resource disposal, and WebGL static fallbacks.
+- GPU-tiered performance budgets, lazy-loaded 3D scenes, adaptive rendering quality, KTX2/Draco compression, instanced rendering, bounded particles, tier-gated postprocessing, GPU resource disposal, and mobile/static WebGL fallbacks.
 
 ### Verification & QA
-- Pre-delivery checklists for visual craft, interaction behavior, responsiveness, accessibility, and engineering health.
+- Pre-delivery checklists for visual craft, interaction behavior, reversible section transitions, 3D quality/cleanup, responsiveness, accessibility, and engineering health.
 - Website-wide hygiene audit covering broken links, metadata, favicons, custom 404s, contact links, and console/build errors.
 - Final design-system consistency pass and honest completion reporting format.
 
@@ -64,15 +72,16 @@ git clone https://github.com/gokulrajmisox/frontend-craft-director.git
 
 ### Use in a project (recommended)
 
-Copy the single canonical `skill.md` into your repository or reference it directly from your agent's instruction file:
+Copy the canonical `skill.md` (and optional `references/` directory for full implementation patterns) into your repository or reference it directly from your agent's instruction file:
 
 ```bash
 # Example: place under a local agent skills directory
 mkdir -p .agent/skills/frontend-craft-director
 cp frontend-craft-director/skill.md .agent/skills/frontend-craft-director/SKILL.md
+cp -r frontend-craft-director/references .agent/skills/frontend-craft-director/references
 ```
 
-Or copy it directly to your project root as a reference file:
+Or copy `skill.md` directly to your project root as a standalone reference file:
 
 ```bash
 cp frontend-craft-director/skill.md ./FRONTEND_CRAFT_DIRECTOR.md
@@ -90,10 +99,12 @@ After installing or attaching [`skill.md`](./skill.md), give your coding agent a
 Follow the frontend-craft-director skill.md as a binding quality standard.
 
 Inspect this repository first. Do not change the stack or break existing routes.
-Write a short creative direction thesis and implementation plan before editing.
+Write a short creative direction thesis, section relationship plan, 3D value
+decision, and performance budget before editing.
 
 Then redesign the primary workflow with:
 - A product-specific palette and typography scale using design tokens
+- Intentional, reversible section transitions only where narrative continuity benefits
 - Complete loading, empty, error, disabled, and success states for every control
 - Intentional mobile recomposition with zero horizontal overflow
 - Accessible keyboard navigation, visible focus rings, and reduced-motion support
@@ -102,7 +113,7 @@ Verify the rendered app, run available typecheck/lint/build commands, and report
 exact results along with any remaining limitations.
 ```
 
-More ready-to-use workflows are in [`prompts/`](./prompts/) and concrete scenario briefs are in [`examples/`](./examples/).
+More ready-to-use workflows are in [`prompts/`](./prompts/), deep implementation guides are in [`references/`](./references/), and concrete validated scenario briefs are in [`examples/`](./examples/).
 
 ---
 
@@ -112,10 +123,10 @@ Frontend Craft Director is a plain Markdown skill with **zero build dependencies
 
 | Agent | Recommended setup | Notes |
 | --- | --- | --- |
-| **Claude Code** | Copy or symlink `skill.md` into `.claude/skills/frontend-craft-director/SKILL.md` (project) or `~/.claude/skills/frontend-craft-director/SKILL.md` (global) | Supports `SKILL.md` with YAML frontmatter |
+| **Claude Code** | Copy or symlink `skill.md` (and `references/`) into `.claude/skills/frontend-craft-director/` (project) or `~/.claude/skills/frontend-craft-director/` (global) | Supports `SKILL.md` with YAML frontmatter and `references/` |
 | **OpenAI Codex** | Reference from `AGENTS.md` or attach `skill.md` in project context | Works well with the included Master Prompt |
 | **OpenCode** | Place in your configured instruction/skill path or reference via project rules | Markdown instruction compatible |
-| **Antigravity** | Place in your skills directory as `frontend-craft-director/SKILL.md` | Supports YAML frontmatter (`name`, `description`) |
+| **Antigravity** | Place in your skills directory as `frontend-craft-director/SKILL.md` alongside `references/` | Supports YAML frontmatter (`name`, `description`) and progressive references |
 | **Kilo Code** | Reference `skill.md` in project rules / custom instructions | Markdown instruction compatible |
 | **Cursor** | Add a `.cursor/rules/` rule pointing to or containing the relevant sections | Keep a single canonical `skill.md` to avoid drift |
 | **Other agents** | Attach `skill.md` or include it in the system/project prompt | Plain Markdown with no proprietary runtime |
@@ -127,9 +138,9 @@ For exact paths and update workflows, see [docs/installation.md](./docs/installa
 ## Design philosophy
 
 1. **Product before decoration:** Every screen starts with the real user, primary job, and concrete domain objects—not abstract gradients or filler metrics.
-2. **Purposeful motion:** Motion explains state changes, hierarchy, and spatial relationships. It is interruptible, respects `prefers-reduced-motion`, and never blocks task completion.
+2. **Connected scenes, not stacked blocks:** Section transitions communicate narrative and functional relationships—scroll-linked, interruptible, reversible, and restrained.
 3. **Photography-led composition:** Real imagery drives scale, palette, foreground masking, and subtle tonal halftone texture rather than sitting beside generic hero copy.
-4. **Texture-derived 3D:** Depth grows from the actual photo, typography, surface, or environment—never from random floating geometry—with static fallbacks when WebGL is unavailable.
+4. **Production-grade, material-derived 3D:** Depth grows from real products, architecture, or visual material with calibrated geometry, bevels, PBR materials, soft shadows, and filmic grading—never generic floating primitives—with mobile/static fallbacks.
 5. **Real functionality:** Every visible control works end-to-end with verified state handling, keyboard support, and truthful feedback.
 
 When requirements conflict, [`skill.md`](./skill.md) enforces a strict priority order:
@@ -148,27 +159,34 @@ When requirements conflict, [`skill.md`](./skill.md) enforces a strict priority 
 
 ```text
 frontend-craft-director/
-├── skill.md                    # Canonical, complete AI skill (single source of truth)
-├── README.md                   # Product overview and quick start
-├── LICENSE                     # MIT License
-├── CHANGELOG.md                # Release history (starting at v1.0.0)
-├── CONTRIBUTING.md             # How to propose improvements safely
-├── CODE_OF_CONDUCT.md          # Community standards
-├── SECURITY.md                 # Security reporting guidance
-├── .gitignore                  # Standard ignore rules
-├── examples/                   # Actionable scenario briefs
+├── skill.md                                  # Canonical, complete AI skill (single source of truth)
+├── README.md                                 # Product overview and quick start
+├── LICENSE                                   # MIT License
+├── CHANGELOG.md                              # Release history
+├── CONTRIBUTING.md                           # How to propose improvements safely
+├── CODE_OF_CONDUCT.md                        # Community standards
+├── SECURITY.md                               # Security reporting guidance
+├── .gitignore                                # Standard ignore rules
+├── references/                               # Deep-dive modular engineering & art-direction guides
+│   ├── section-transition-direction.md       # 7 cinematic section transitions, code patterns & rules
+│   └── cinematic-3d-art-direction.md         # 9 production 3D concepts, PBR/GLSL patterns & GPU budgets
+├── examples/                                 # Actionable scenario briefs & validated blueprints
 │   ├── photography-led-hero.md
 │   ├── otp-verification.md
 │   ├── cinematic-portfolio.md
 │   ├── developer-tool-ui.md
-│   └── interaction-patterns.md
-├── prompts/                    # Copy-paste agent task prompts
+│   ├── interaction-patterns.md
+│   ├── photography-portfolio-transitions.md  # Validated scenario 1: photography portfolio transitions
+│   ├── product-shared-element-takeover.md    # Validated scenario 2: shared elements & takeover
+│   └── immersive-3d-cinematic-scene.md       # Validated scenario 3: PBR, lighting, particles & postFX
+├── prompts/                                  # Copy-paste agent task prompts
 │   ├── full-frontend-redesign.md
+│   ├── cinematic-direction.md                # Dedicated cinematic transitions & 3D art-direction prompt
 │   ├── frontend-audit.md
 │   ├── interaction-audit.md
 │   ├── mobile-optimization.md
 │   └── performance-audit.md
-└── docs/                       # Installation, usage, customization, principles
+└── docs/                                     # Installation, usage, customization, principles
     ├── installation.md
     ├── usage.md
     ├── customization.md
@@ -181,7 +199,7 @@ No package manager, bundler, or runtime dependencies are required.
 
 ## Updating
 
-Because [`skill.md`](./skill.md) is the single source of truth, pull the latest release and re-copy or update your symlink:
+Because [`skill.md`](./skill.md) is the single source of truth (with optional deep guides in [`references/`](./references/)), pull the latest release and re-copy or update your symlinks:
 
 ```bash
 cd frontend-craft-director

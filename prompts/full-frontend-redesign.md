@@ -21,11 +21,18 @@ Required workflow:
      components, assets, and existing behavior.
    - Run the app if possible and list real bugs, dead controls, layout flaws,
      console errors, and performance risks.
-2. Creative direction (Phase B):
+2. Creative direction (Phase B — Section 23 7-step decision protocol):
    - Write a 1–2 sentence visual thesis.
    - Define palette (semantic tokens), typography scale, surface/material logic,
-     grid rhythm, imagery direction, motion principles, 3D/parallax role (if
-     any), accessibility needs, and performance budget.
+     grid rhythm, imagery direction, and interaction language.
+   - Map section relationships and choose only the specific transitions from
+     Section 21 (section-transition-direction) that improve continuity (never
+     force all 7).
+   - Decide whether 3D actually adds value; if yes, select only the needed
+     concepts from Section 22 (cinematic-3d-art-direction), specify materials,
+     lighting, geometry, and rendering stack.
+   - Establish an explicit performance budget and mobile/reduced-motion
+     fallbacks before writing code.
    - Wait for confirmation only if a critical product decision cannot be
      inferred from the repo.
 3. Foundation (Phase C):
@@ -35,16 +42,22 @@ Required workflow:
      error, disabled, success, keyboard, and mobile states.
    - Apply Section 16 visual direction rules where applicable.
    - Apply Section 17 interaction contracts for every chosen pattern.
+   - Apply Section 21 motion direction rules and Section 22 3D quality gates
+     (consulting references/section-transition-direction.md and
+     references/cinematic-3d-art-direction.md when implementing transitions or
+     3D).
 5. Verify and polish (Phase E):
    - Inspect the rendered UI across desktop, tablet, and narrow mobile.
-   - Test keyboard navigation, focus rings, and prefers-reduced-motion.
+   - Test forward/reverse scroll transitions, keyboard navigation, focus rings,
+     prefers-reduced-motion, and WebGL/mobile fallbacks.
    - Run the Section 18 website-wide hygiene checklist and Section 19
      design-system consistency pass.
    - Run available lint, typecheck, test, and production build commands.
 
 Final report:
 1. What changed and visual direction chosen.
-2. Key components, flows, and motion/3D fallbacks implemented.
-3. Exact commands run and their results.
-4. Remaining limitations or unverified behavior.
+2. Section transition and 3D choices (including what was omitted and why).
+3. Key components, flows, performance budgets, and fallbacks implemented.
+4. Exact commands run and their results.
+5. Remaining limitations or unverified behavior.
 ```

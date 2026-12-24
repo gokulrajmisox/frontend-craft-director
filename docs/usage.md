@@ -18,21 +18,25 @@ contracts, and write a brief creative direction plan before editing code.
 
 ## 2. Recommended workflow
 
-The skill structures frontend work into five phases (Section 2 of `skill.md`):
+The skill structures frontend work into five phases (Section 2 of `skill.md`), guided by the 7-step Pre-Implementation Agent Decision Protocol (Section 23) whenever cinematic section transitions or 3D are considered:
 
 1. **Inspect before changing:** Read package manifests, routes, tokens, components, and existing behavior.
-2. **Define the experience:** Write a compact visual thesis, palette, typography, layout rhythm, motion language, and 3D role (if any).
+2. **Define the experience:** Write a compact visual thesis, palette, typography, layout rhythm, section relationship map, selective transition choices (`section-transition-direction`), 3D value test and rendering plan (`cinematic-3d-art-direction`), and GPU/performance budget.
 3. **Build the foundation:** Establish semantic tokens and layout primitives before building screens.
-4. **Implement in vertical slices:** Ship each user flow with initial, loading, empty, validation, error, disabled, success, keyboard, and mobile states.
-5. **Verify, refine, and polish:** Run the app, inspect actual rendered UI, test controls and viewports, run lint/typecheck/build, and report honestly.
+4. **Implement in vertical slices:** Ship each user flow with initial, loading, empty, validation, error, disabled, success, keyboard, and mobile states—plus reversible transitions and clean GPU/listener disposal.
+5. **Verify, refine, and polish:** Run the app, inspect actual rendered UI, test controls, forward/reverse scroll, reduced motion, WebGL fallbacks, and viewports, run lint/typecheck/build, and report honestly.
 
 ---
 
 ## 3. Common tasks
 
-| Task | Prompt to start from | Reference example |
+| Task | Prompt to start from | Reference example / module |
 | --- | --- | --- |
 | Full redesign or new frontend | [`prompts/full-frontend-redesign.md`](../prompts/full-frontend-redesign.md) | [`examples/developer-tool-ui.md`](../examples/developer-tool-ui.md) |
+| Cinematic section transitions & 3D | [`prompts/cinematic-direction.md`](../prompts/cinematic-direction.md) | [`references/section-transition-direction.md`](../references/section-transition-direction.md), [`references/cinematic-3d-art-direction.md`](../references/cinematic-3d-art-direction.md) |
+| Photography portfolio with transitions | [`prompts/cinematic-direction.md`](../prompts/cinematic-direction.md) | [`examples/photography-portfolio-transitions.md`](../examples/photography-portfolio-transitions.md) |
+| Product site with shared elements & takeover | [`prompts/cinematic-direction.md`](../prompts/cinematic-direction.md) | [`examples/product-shared-element-takeover.md`](../examples/product-shared-element-takeover.md) |
+| Immersive 3D PBR + particles + postFX site | [`prompts/cinematic-direction.md`](../prompts/cinematic-direction.md) | [`examples/immersive-3d-cinematic-scene.md`](../examples/immersive-3d-cinematic-scene.md) |
 | Full website audit | [`prompts/frontend-audit.md`](../prompts/frontend-audit.md) | — |
 | Control & interaction audit | [`prompts/interaction-audit.md`](../prompts/interaction-audit.md) | [`examples/interaction-patterns.md`](../examples/interaction-patterns.md) |
 | Mobile & overflow fixes | [`prompts/mobile-optimization.md`](../prompts/mobile-optimization.md) | — |
@@ -45,12 +49,13 @@ The skill structures frontend work into five phases (Section 2 of `skill.md`):
 ## 4. Tips for better results
 
 - **Give real domain context:** Name the product, audience, and primary action. The skill forbids inventing metrics, testimonials, or fake integrations.
-- **Supply real assets:** For photography-led heroes or OTP backgrounds, provide the actual image so the agent samples its palette and plans intentional mobile crops.
+- **Supply real assets:** For photography-led heroes, fullscreen takeovers, or OTP backgrounds, provide the actual image so the agent samples its palette and plans intentional mobile crops.
+- **Let the agent exercise restraint:** Ask the agent to state which transitions (from 01–07) and 3D concepts (from 01–09) it intentionally *omits* so it never forces every effect onto one site.
 - **Keep scope explicit:** State whether you want an audit only, a targeted fix, or a full redesign.
 - **Demand verified output:** Ask for the exact commands run, viewports checked, and unverified limitations.
 
 ---
 
-## 5. Single source of truth
+## 5. Single source of truth & modular references
 
-Avoid copying snippets of `skill.md` into multiple rule files where they can drift out of sync. Keep one canonical copy of `skill.md` and point your prompts, `AGENTS.md`, or editor rules to it.
+Avoid copying snippets of `skill.md` into multiple rule files where they can drift out of sync. Keep one canonical copy of `skill.md`—which stays completely self-contained—and keep the optional deep-dive code/calibration guides in [`references/`](../references/) alongside it so agents can load detailed implementation patterns progressively when working on cinematic section transitions or production 3D scenes.
