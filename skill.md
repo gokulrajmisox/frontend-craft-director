@@ -1,9 +1,11 @@
 ---
 description: A production-grade frontend engineering, creative
-  direction, interaction design, cinematic section transitions, motion,
-  production 3D art direction, accessibility, and anti-AI-slop skill.
-  Use for building, redesigning, auditing, or implementing frontend
-  interfaces and web experiences.
+  direction, typography & colour intelligence, character-overlap hero
+  composition, interaction design, cursor specimen, cinematic section
+  transitions, motion engineering, production & keyword-to-cinematic 3D
+  art direction, accessibility, and anti-AI-slop skill. Use for
+  building, redesigning, auditing, or implementing frontend interfaces
+  and web experiences.
 name: frontend-craft-director
 ---
 
@@ -1616,4 +1618,154 @@ Phase B:
 Do not use all seven transitions or all nine 3D techniques
 indiscriminately. Restraint and craft coherence distinguish cinematic
 direction from generic AI spectacle.
+
+## 24. Typography, Colour Intelligence & Character-Overlap Hero Direction
+
+Reference modules (inspired by design research on
+[MaxiBestOf](https://maxibestof.one/)—never copy proprietary assets or
+layouts):
+
+-   **Typography direction:**
+    [`references/typography-direction.md`](./references/typography-direction.md)
+    — Editorial display (`Canela`, `PP Editorial New`, `Tiempos`,
+    `GT Alpina`), modern grotesk (`Inter`, `PP Neue Montreal`,
+    `Neue Haas Grotesk`, `ABC Diatype`, `GT America`), technical mono
+    (`IBM Plex Mono`, `Geist Mono`, `Roboto Mono`), pairing structures,
+    fluid `clamp()` scales, variable fonts, optical alignment,
+    `tabular-nums`/`slashed-zero`, masking, and kinetic typography.
+    Working code:
+    [`examples/kinetic-typography/`](./examples/kinetic-typography/).
+-   **Colour art direction:**
+    [`references/color-art-direction.md`](./references/color-art-direction.md)
+    — Five inspiration palettes (*Warm Editorial*, *Bold Red*,
+    *Magenta & Neutral*, *Minimal Red & Monochrome*, *Refined Neutral*),
+    semantic CSS tokens, WCAG contrast rules, `oklch` photo-derived
+    extraction, light/dark themes, and zero default blue-purple
+    gradients or glassmorphism.
+-   **Motion engineering:**
+    [`references/motion-engineering.md`](./references/motion-engineering.md)
+    — Shared spring/easing tokens, velocity-preserving interruptibility,
+    compositor budgets, frame-rate-independent damping, reduced motion,
+    and lifecycle cleanup.
+
+### 24.1 Mandatory hero composition rule (massive typography behind main character)
+
+For expressive, editorial, portfolio, and character-led heroes, consult
+[`references/hero-composition.md`](./references/hero-composition.md) and
+[`examples/hero-character-overlap/`](./examples/hero-character-overlap/):
+
+-   **No generic buttons or card-based hero layouts.** Do not add CTA
+    buttons, badges, cards, or floating glass panels unless actual
+    product functionality requires them.
+-   **3-layer depth stack:** Atmospheric background (`z-0`) → **Massive
+    bold serif / expressive display typography (`z-10`)** → Transparent
+    **main character / foreground subject cutout (`z-20`)** overlapping
+    the lettering (face & eyes always unobstructed). Never place the main
+    title behind an opaque background image.
+-   **One coordinated composition:** Animate character and typography
+    together using differential scroll-linked parallax, subtle scale,
+    staggered baseline-clipped reveals, and masking—never two unrelated
+    animations.
+-   **Mobile & accessibility:** Reposition and scale type via `clamp()`
+    without hiding the character or causing horizontal overflow; expose
+    one semantic `<h1>` via `aria-label`; render static crisp overlap
+    under `prefers-reduced-motion`.
+
+## 25. Motion-Engineered Interaction Design Library (13 Patterns)
+
+Alongside Section 17's 20 core control contracts, consult
+[`references/interaction-patterns.md`](./references/interaction-patterns.md)
+for 13 reusable motion-engineered interaction patterns (with full
+trigger, sequence, timing/easing, state, keyboard, touch, reduced-motion,
+performance notes, and working code):
+
+`01 Button Press` · `02 Tab Indicator` · `03 Number Counter` ·
+`04 Expanding Cards` · `05 Magnetic Buttons` · `06 Mouse Spotlight` ·
+`07 Icon Morphing` · `08 Expanding Buttons` · `09 Slide Direction` ·
+`10 Animated Sorting` · `11 Drag and Drop` ·
+`12 Interruptible Animations` · `13 Animated Undo`
+
+Working implementations:
+[`examples/interaction-patterns/`](./examples/interaction-patterns/) ·
+[`examples/drag-and-drop/`](./examples/drag-and-drop/) ·
+[`examples/animated-undo/`](./examples/animated-undo/).
+
+Use expanding cards only when progressive disclosure genuinely helps. Do
+not add decorative buttons or fake interactions.
+
+## 26. Cursor Effect Specimen (`cursor-effects.md` — 36 Ways to Move a Cursor)
+
+When a creative portfolio, exhibition, or experimental landing page
+benefits from bespoke pointer expression, consult
+[`references/cursor-effects.md`](./references/cursor-effects.md) and
+[`examples/cursor-specimen/`](./examples/cursor-specimen/).
+
+-   Contains the complete specimen (**38 named effects** across Trail,
+    Direction & Focus, Hover & Attraction, Feedback & Interaction, and
+    Spatial & Physics—all preserved, never dropped).
+-   **Mandatory shared architecture:** Use **one** single pointer
+    tracking system and **one** `requestAnimationFrame` loop with
+    dynamically swappable effect modules and full unmount cleanup. Never
+    attach 38 independent mouse listeners or run all effects at once.
+-   **Experience rules:** Context-aware and optional; preserve native
+    cursor on inputs/prose; disable automatically on touch
+    (`(hover: hover) and (pointer: fine)`); never block clicking,
+    selection, drag, or scrolling; clamp visuals inside viewport;
+    respect `prefers-reduced-motion`; pause when tab is hidden.
+
+## 27. Module: `keyword-to-cinematic-3d` (Keyword-to-Cinematic 3D Rendering Engine)
+
+Whenever a request involves **3D scenes, product visualization,
+environments, photorealistic rendering, or cinematic interactive
+experiences**, consult
+[`references/keyword-to-cinematic-3d.md`](./references/keyword-to-cinematic-3d.md)
+together with
+[`references/cinematic-3d-art-direction.md`](./references/cinematic-3d-art-direction.md).
+
+-   Treat short keywords or primitive descriptions (`toy set`, `orange
+    race car`) as directives to build a **complete, physically coherent
+    rendering pipeline**—never merely a texture swap or bloom on a box.
+-   **Example A (`toy set` → cove):** 15 coordinated techniques
+    (Procedural Texture, Tile Color Variation, Peeling Paint, Interior
+    Mapping, Displacement Mapping, Texture Splatting, Alpha Mask, Decal
+    Projection, PBR, Soft Shadows, Caustics, Planar Reflection,
+    Atmospheric Scattering, Emissive Material, Bioluminescence).
+-   **Example B (12-word flat orange object → photorealistic race
+    scene):** 12 coordinated techniques (Procedural Noise, Normal
+    Mapping, Roughness Map, Ambient Occlusion, Soft Directional Shadows,
+    Subsurface Scattering, Planar Reflection, Water Caustics, Fresnel
+    Rim Light, Volumetric Fog, Emissive Bloom, ACES Filmic Tone
+    Mapping).
+-   **Optional 15-specialist-agent orchestration:** Assign only relevant
+    specialists sharing one scene specification (with conflict
+    prevention and mandatory single-agent fallback when multi-agent
+    orchestration is unavailable).
+-   **Three adaptive quality tiers:** **High**, **Balanced**, and
+    **Mobile** (paired with static no-WebGL and `prefers-reduced-motion`
+    fallbacks).
+
+## 28. Complete Agent Reference Routing Workflow (8 Steps)
+
+When building or redesigning any frontend experience, follow these eight
+steps in order and load only the references relevant to the task:
+
+1.  **Understand the product and audience** (Sections 1.1, 2 Phase A).
+2.  **Select a visual direction** (Section 3.1, Phase B).
+3.  **Choose typography and palette intentionally**
+    (`references/typography-direction.md`,
+    `references/color-art-direction.md`).
+4.  **Design a strong hero composition**
+    (`references/hero-composition.md`, Section 16.1, Section 24.1).
+5.  **Select meaningful interaction patterns & transitions**
+    (`references/interaction-patterns.md`, Section 17,
+    `references/section-transition-direction.md`).
+6.  **Use cursor effects or 3D only where they improve the experience**
+    (`references/cursor-effects.md`,
+    `references/cinematic-3d-art-direction.md`,
+    `references/keyword-to-cinematic-3d.md`).
+7.  **Implement accessible, interruptible, responsive motion**
+    (`references/motion-engineering.md`, Sections 7–10).
+8.  **Test every interaction, state transition, viewport & fallback**
+    (Sections 14, 18, 19, and validated scenarios in `examples/`).
+
 

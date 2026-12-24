@@ -29,7 +29,7 @@ Thank you for helping improve **Frontend Craft Director**. This repository is a 
 Before opening a PR, verify:
 
 - [ ] Relative Markdown links resolve correctly.
-- [ ] All 20 interaction patterns in `skill.md` Section 17, the 7 section transitions in Section 21, and the 9 3D concepts in Section 22 remain intact (unless explicitly adding/revising with rationale).
+- [ ] All 20 interaction patterns in `skill.md` Section 17, the 7 section transitions in Section 21, the 9 3D concepts in Section 22, the 13 motion-engineered patterns in `references/interaction-patterns.md`, all 38 cursor effects in `references/cursor-effects.md`, and the 15+12 keyword-to-3D techniques in `references/keyword-to-cinematic-3d.md` remain intact (unless explicitly adding/revising with rationale).
 - [ ] No secrets, tokens, or personal credentials appear in any file.
 - [ ] Agent compatibility claims are honest and accurate.
 - [ ] `CHANGELOG.md` is noted if the change affects skill behavior or public docs.

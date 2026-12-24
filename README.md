@@ -1,6 +1,6 @@
 # Frontend Craft Director
 
-[![Version](https://img.shields.io/badge/version-v1.1.0-111111?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.2.0-111111?style=flat-square)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat-square)](./LICENSE)
 [![Format: Markdown Skill](https://img.shields.io/badge/format-Markdown%20Skill-111111?style=flat-square)](./skill.md)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-111111?style=flat-square)](#project-structure)
@@ -169,16 +169,32 @@ frontend-craft-director/
 ├── .gitignore                                # Standard ignore rules
 ├── references/                               # Deep-dive modular engineering & art-direction guides
 │   ├── section-transition-direction.md       # 7 cinematic section transitions, code patterns & rules
-│   └── cinematic-3d-art-direction.md         # 9 production 3D concepts, PBR/GLSL patterns & GPU budgets
-├── examples/                                 # Actionable scenario briefs & validated blueprints
+│   ├── cinematic-3d-art-direction.md         # 9 production 3D concepts, PBR/GLSL patterns & GPU budgets
+│   ├── keyword-to-cinematic-3d.md            # Keyword -> cove (15) & race car (12) + 15-agent architecture
+│   ├── typography-direction.md               # Editorial/grotesk/mono pairings, clamp() scale & kinetic type
+│   ├── color-art-direction.md                # 5 palette systems, oklch photo extraction & WCAG rules
+│   ├── hero-composition.md                   # Massive typography behind main character (3-layer stack)
+│   ├── motion-engineering.md                 # Spring/easing tokens, interruptibility & compositor rules
+│   ├── interaction-patterns.md               # 13 motion-engineered interaction patterns + code
+│   └── cursor-effects.md                     # 36 Ways to Move a Cursor (all 38 effects + shared engine)
+├── examples/                                 # Working implementations, scenario briefs & blueprints
+│   ├── kinetic-typography/                   # Working kinetic typography React/TS/CSS module
+│   ├── hero-character-overlap/               # Working 3-layer character-overlap hero module
+│   ├── interaction-patterns/                 # Working 13-pattern interaction workbench
+│   ├── cursor-specimen/                      # Working single-engine specimen (all 38 cursor effects)
+│   ├── animated-undo/                        # Working undo/redo history + shortcut toast module
+│   ├── drag-and-drop/                        # Working pointer + keyboard drag-and-drop board
+│   ├── editorial-hero-portfolio-scenario.md  # Validated scenario: character-overlap editorial portfolio
+│   ├── interactive-product-workspace-scenario.md # Validated scenario: tabs, sort, DnD & undo
+│   ├── experimental-cursor-landing-scenario.md   # Validated scenario: cursor-effect specimen landing
 │   ├── photography-led-hero.md
 │   ├── otp-verification.md
 │   ├── cinematic-portfolio.md
 │   ├── developer-tool-ui.md
 │   ├── interaction-patterns.md
-│   ├── photography-portfolio-transitions.md  # Validated scenario 1: photography portfolio transitions
-│   ├── product-shared-element-takeover.md    # Validated scenario 2: shared elements & takeover
-│   └── immersive-3d-cinematic-scene.md       # Validated scenario 3: PBR, lighting, particles & postFX
+│   ├── photography-portfolio-transitions.md  # Validated scenario: photography portfolio transitions
+│   ├── product-shared-element-takeover.md    # Validated scenario: shared elements & takeover
+│   └── immersive-3d-cinematic-scene.md       # Validated scenario: PBR, lighting, particles & postFX
 ├── prompts/                                  # Copy-paste agent task prompts
 │   ├── full-frontend-redesign.md
 │   ├── cinematic-direction.md                # Dedicated cinematic transitions & 3D art-direction prompt

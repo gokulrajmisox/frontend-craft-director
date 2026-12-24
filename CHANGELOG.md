@@ -5,6 +5,33 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- MaxiBestOf-informed research modules under `references/`:
+  - [`references/typography-direction.md`](./references/typography-direction.md): editorial display, modern grotesk, and technical mono pairings, fluid `clamp()` scales, variable fonts, optical alignment, and kinetic typography.
+  - [`references/color-art-direction.md`](./references/color-art-direction.md): 5 reference inspiration palettes (*Warm Editorial*, *Bold Red*, *Magenta & Neutral*, *Minimal Red & Monochrome*, *Refined Neutral*), semantic CSS tokens, WCAG contrast rules, `oklch` photo-derived extraction, and light/dark themes.
+  - [`references/hero-composition.md`](./references/hero-composition.md): mandatory 3-layer massive-typography-behind-main-character hero architecture, coordinated scroll/parallax/staggered reveal choreography, mobile recomposition, and zero generic buttons/cards rules.
+  - [`references/motion-engineering.md`](./references/motion-engineering.md): shared spring/easing tokens, velocity-preserving interruptibility, frame-rate-independent damping, compositor budgets, reduced motion, and lifecycle cleanup.
+  - [`references/interaction-patterns.md`](./references/interaction-patterns.md): 13 motion-engineered interaction patterns (`01 Button Press` through `13 Animated Undo`) with complete 10-point specifications and working React/TypeScript implementations.
+  - [`references/cursor-effects.md`](./references/cursor-effects.md): *"36 Ways to Move a Cursor — One Pointer. 36 Effects."* (preserving all **38 named effects** across 5 families), shared single-pointer engine architecture, and experience/accessibility rules.
+  - [`references/keyword-to-cinematic-3d.md`](./references/keyword-to-cinematic-3d.md): Keyword-to-Cinematic 3D Rendering Engine with Example A (`toy set` → cove, 15 coordinated techniques), Example B (`orange race car` 12-word object → photorealistic race scene, 12 techniques), optional 15-specialist-agent orchestration + single-agent fallback, and **High / Balanced / Mobile** quality tiers.
+- Six working React/TypeScript example modules under `examples/`:
+  - [`examples/kinetic-typography/`](./examples/kinetic-typography/)
+  - [`examples/hero-character-overlap/`](./examples/hero-character-overlap/)
+  - [`examples/interaction-patterns/`](./examples/interaction-patterns/)
+  - [`examples/cursor-specimen/`](./examples/cursor-specimen/) (complete single-engine implementation of all 38 named cursor effects)
+  - [`examples/animated-undo/`](./examples/animated-undo/)
+  - [`examples/drag-and-drop/`](./examples/drag-and-drop/)
+- Three new validation scenario briefs under `examples/`:
+  - [`examples/editorial-hero-portfolio-scenario.md`](./examples/editorial-hero-portfolio-scenario.md)
+  - [`examples/interactive-product-workspace-scenario.md`](./examples/interactive-product-workspace-scenario.md)
+  - [`examples/experimental-cursor-landing-scenario.md`](./examples/experimental-cursor-landing-scenario.md)
+
+### Changed
+- Extended canonical [`skill.md`](./skill.md) with Sections 24–28 and updated YAML frontmatter while keeping Sections 1–23 completely intact for backwards compatibility.
+- Updated `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/usage.md`, and `docs/installation.md`.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
