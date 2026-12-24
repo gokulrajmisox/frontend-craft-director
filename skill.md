@@ -1768,4 +1768,25 @@ steps in order and load only the references relevant to the task:
 8.  **Test every interaction, state transition, viewport & fallback**
     (Sections 14, 18, 19, and validated scenarios in `examples/`).
 
+---
+
+## 29. Content Preservation, Component Arsenal, 3D Asset Vault & Image Fallback
+
+**Deep reference:** `references/content-preservation-and-assets.md`
+**Companion toolkit:** `https://github.com/gokulrajmisox/Gokulraj-templates`
+
+When redesigning any existing website or building a new interface using Gokulraj Templates:
+
+1. **Content Preservation First ("Change the design, not the business"):**
+   The user's existing website content, logo, brand identity, real photography, products, services, genuine testimonials, pricing, contact details, and navigation are the **source of truth**. Map original content to template slots before editing. Never invent business info, fake testimonials, stats, or Lorem Ipsum filler.
+2. **Reuse Before Rebuilding (UI Component Arsenal):**
+   Query `components/catalog.json` and the 10 verified discovery sources (React Bits, Craftwork, unstill, 21st.dev, shadcn/ui, Untitled UI, ReUI, Intent UI, Kibo UI, Animate UI). Verify individual component licenses (notably **MIT + Commons Clause** on React Bits and Animate UI) and install the smallest useful dependency set.
+3. **3,007+ Verified 3D Asset Vault:**
+   Search `assets/3d/catalog/index.json` across 29 categories (Poly Haven, Khronos glTF-Sample-Assets, ToxSam Open Source 3D Assets, Mint CC0 3D Models, local Git LFS snapshots) before creating custom 3D models. Match models strictly to the site's domain, verify per-model licenses, optimize with glTF Transform where needed, and mount **at most one active WebGL canvas** lazily.
+4. **5-Tier Intelligent Image Fallback Engine:**
+   Preserve original website/repo/supplied images first. Fill missing or broken slots only through approved official APIs (Openverse, Wikimedia Commons, Unsplash with attribution/download tracking, Pexels, Pixabay) using subject-specific queries, falling back to a neutral SVG placeholder if unavailable. Never scrape or leave broken images.
+5. **Mandatory Asset Gate:**
+   Verify all licenses, record attribution, optimize every external image and 3D model, and never load unused assets.
+
+
 
