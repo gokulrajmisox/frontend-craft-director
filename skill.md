@@ -1788,5 +1788,32 @@ When redesigning any existing website or building a new interface using Gokulraj
 5. **Mandatory Asset Gate:**
    Verify all licenses, record attribution, optimize every external image and 3D model, and never load unused assets.
 
+---
+
+## 30. 3D Web Experience & Interaction Director
+
+**Deep reference:** `references/3d-web-experience-director.md`
+**Companion rig:** `Gokulraj-templates/components/3d-interactions/ScrollCameraRig.tsx`
+
+> **The Golden Rule:**
+> If removing the 3D makes the website's experience better, the 3D was implemented incorrectly.
+> If the 3D makes the content more understandable, memorable, or engaging without harming usability, it belongs.
+
+Mandatory standards for every 3D website:
+
+1. **Research Before Design (including Reddit):**
+   Search real community discussions (`r/threejs`, `r/webgl`, `r/web_design`, `r/webdev`, `r/Frontend`, `r/creativecoding`, `r/GSAP`, `r/nextjs`, `r/reactjs`, `r/Design`, `r/userexperience`), read original threads and comments, cross-check against official docs, and log findings in the Research Catalogue.
+2. **Scroll-Driven Storytelling & Camera Choreography:**
+   Drive ONE WebGL canvas behind accessible HTML using GSAP ScrollTrigger / Three.js / R3F / Drei (Lenis only when beneficial). Every camera move specifies start, destination, `lookAt`, FOV, scroll range, easing, composition, depth, and purpose. Use `CatmullRomCurve3` splines with averaged look-ahead smoothing. Keep native scrolling intact, reversible forwards & backwards, with zero scroll hijacking.
+3. **Section-by-Section Storyboard:**
+   Plan every section (Hero → Intro → Features → Product/Services → Showcase → Final CTA) before coding, adapting strictly to the user's real business content (Rule #0).
+4. **Lighting-First PBR Art Direction & DOM↔3D Sync:**
+   Order: lighting first → PBR materials (`albedo`, `normal`, `roughness`, `metallic`, `displacement`, `alpha`) → emissive → atmosphere → subtle post-processing. Keep critical text, nav, and CTAs in accessible HTML above WebGL. Guard interactive clicks against drags (`< 6px` pointer travel).
+5. **Mobile Strategy & Adaptive Quality Tiers:**
+   Build a dedicated mobile experience (no forced landscape, no hover-only features, simplified paths, native scroll). Adapt via `HIGH` (DPR `2.0`), `MEDIUM` (DPR `1.5`, baked lighting, no heavy post-FX), and `LOW` (DPR `1.0` or static poster).
+6. **Performance, Disposal, Accessibility & Testing:**
+   Explicitly dispose GPU resources (no leaks), avoid React state updates in `useFrame`, pause off-screen, respect `prefers-reduced-motion` (static poster allowed to skip loading Three.js), verify Chrome/Firefox/Safari/Android/iOS, forward/reverse/fast/touch scroll, WebGL loss, and production build.
+
+
 
 
