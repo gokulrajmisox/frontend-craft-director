@@ -5,6 +5,12 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-26
+
+### Added
+- [`references/ux-design-rules.md`](./references/ux-design-rules.md): reel-derived rulebook (23 references, deduplicated, rules only — no templates): name-the-effect vocabulary (rendering + UI part names), 15 UX laws, 19 motion terms + micro-interaction rules (pulse-to-confirm, expand-the-same-element, blur-crossfade icons, mask reveals, frequency-of-use), per-part easing system, 7 navigation patterns + smart-header rule + 10 tab-bar patterns + 7 page transitions, 5 showcase animations with performance budget, 20 practical design tips, gradient-psychology presets, 10 implementation hygiene rules, 20 unslop rules + $30K landing rules, e-commerce rules (size advisor, premium product-page bans), data-table rules, and the Search Console long-tail SEO playbook. Includes pre-ship checklist, audit questions, and explicit conflict resolutions.
+- Section 32 in `skill.md` routing agents to the rulebook.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added

@@ -1831,7 +1831,54 @@ Mandatory standards for every 3D website:
 4. **Dependency isolation:** Inspect the host `package.json` first, reuse already-installed libraries, and install only missing dependencies required by the selected resource.
 5. **Storage & performance budget:** Track actual downloaded byte size, keep zero unused assets in the final build, delete temporary downloads after integration, and lazy-load heavy assets.
 
+---
 
+## 32. UX & Design Rules (Reel-Derived Rulebook)
 
+**Deep reference:** `references/ux-design-rules.md`
 
+Rules only — no templates, no components. Apply on every build,
+redesign, and audit; run its §12 pre-ship checklist before shipping.
 
+1. **Name the effect, never "make it realistic":** exact rendering
+   terms (procedural noise, normal/roughness maps, caustics,
+   interior mapping, ACES tone mapping…) and exact UI part names
+   (picker wheel, action sheet, avatar stack…), each with where it
+   applies. One keyword/detail per pass.
+2. **15 UX laws as hard rules:** Jakob, Hick, Fitts, Von Restorff,
+   Doherty (<400ms feedback), Miller, goal-gradient,
+   aesthetic-usability, peak-end, closure (next card peeks ~32%),
+   figure-ground, banner blindness, Parkinson prefill,
+   connectedness, choice overload.
+3. **Motion rules:** the 19 terms (rolling numbers, staggering,
+   shared element, origin awareness, morph, rubber banding, labour
+   illusion, skeleton screens, change blindness, interruptible
+   motion, fling…); pulse-to-confirm, expand-the-same-element,
+   blur-crossfade icons, mask reveals; **frequency of use** — daily
+   actions instant, rare moments earn animation; easing per part
+   (`--ease-enter` ease-out, `--ease-exit` ease-in faster,
+   `--ease-move` ease-in-out, linear only for progress/spinners).
+4. **Navigation by name:** full-screen, morphing, expanding notch,
+   top drawer, page switcher, expanding bar, bottom floating;
+   smart header default (hide on scroll down, return <500ms on
+   scroll up, never vanish); 10 tab-bar patterns; 7 page
+   transitions — all interruptible, reduced-motion = instant.
+5. **Anti-slop + $30K rules:** 20 unslop checks, one real photo,
+   kill decorative gradients/glows/emoji cards, glass once, one
+   primary button, real numbers only, scarcity only if true.
+   Gradients allowed only as named brand presets (warm /
+   trustworthy / expensive / futuristic on pale bases).
+6. **Craft details:** 20 practical tips (left-align paragraphs,
+   tinted grays, layered shadows, sentence case, labels not
+   placeholders, right-aligned tabular numbers…), 10 hygiene rules
+   (disable-on-submit, 44px hit areas, no theme flash, image
+   aspect-ratio, form onSubmit, scroll-margin-top, validate on
+   blur, error+retry, pause toasts on hover, OG images).
+7. **Commerce & data:** sticky action bar, total price upfront,
+   forgiving search, size advisor over size charts, premium
+   product-page perceived-value bans; data tables — no grid,
+   right-aligned numbers, status pills, ⋯ row menu, quiet header.
+8. **SEO long-tail:** Search Console regex `^(\S+\s+){7,}\S+$`
+   (8+ word queries), target high-impression / CTR <1% /
+   position 8–15, exact-question heading + answer in first
+   2 sentences on the already-ranking page; measure before/after.
