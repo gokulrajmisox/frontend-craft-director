@@ -23,7 +23,7 @@ Most AI coding agents default to the same recognizable frontend template:
 - Missing keyboard navigation, focus indicators, and reduced-motion support.
 - Claims that work is "done" without verifying routes, controls, or builds.
 
-**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, and a strict priority hierarchy when requirements conflict.
+**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, **component utilization & section-plan motion enforcement (Section 34)**, **AI image editing priority & tool selection (Section 35)**, and a strict priority hierarchy when requirements conflict.
 
 ---
 

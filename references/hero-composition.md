@@ -55,16 +55,20 @@ The massive typography and foreground character must move as a **single physical
 
 ---
 
-## 4. Cutout & Masking Strategies (Pick the Cleanest Option)
+## 4. Cutout & Masking Strategies (Tool Selection Priority — see `skill.md` Section 35)
 
-1. **Dual-Plate Subject Cutout (Best Quality — Preferred):**
-   - Layer 0: Uncut background photo (or seamless palette-matched studio backdrop).
-   - Layer 1: Massive serif/display typography (`z-10`).
-   - Layer 2: Pre-segmented transparent WebP/PNG cutout of the exact same subject (`z-20`, identical `object-fit` + `object-position` + bounding box as Layer 0!) so pixels align seamlessly.
-   - *Tip:* Add `pointer-events: none` on the foreground cutout overlay so users can still select text or interact with any real nav link cleanly.
-2. **Inline SVG `<clipPath>` / `mask-image` Contour (Zero Extra Heavy Asset):**
-   - When the subject is a crisp architectural shape or clean silhouette, apply a vector mask directly to a duplicate top copy of the photograph positioned identically over the background copy.
-3. **Fallback When No Cutout Exists:**
+Check which image-editing tools are **actually available** before building a pipeline, and never claim an image was edited by an unavailable tool:
+
+1. **AI Image Editing First (Best Quality — Preferred When Available):**
+   - Use an available AI image-editing model (e.g., Nano Banana or equivalent) for background cleanup, subject isolation, object removal, and image extension — preserving the original subject's identity, proportions, textures, and photographic quality instead of recreating from scratch or writing ad-hoc `PIL`/`OpenCV`/`rembg` scripts.
+   - Stack cleanly as a dual-plate hero: Layer 0 uncut photo (or seamless palette-matched studio backdrop) → Layer 1 massive serif/display typography (`z-10`) → Layer 2 transparent WebP/PNG cutout (`z-20`, identical `object-fit` + `object-position` + bounding box, `pointer-events: none`).
+2. **CSS Masks & Blending (Layout & Simple Treatments):**
+   - Use CSS (`clip-path`, `mask-image`, `mix-blend-mode`, `radial-gradient`) for layout framing, crisp geometric silhouettes, typography overlap masks, and subtle tonal halftone overlays without generating unnecessary intermediate raster files.
+3. **WebGL / GLSL Shaders (Dynamic Effects):**
+   - Use shaders for reactive halftone, displacement, dithering, or interactive image effects rather than heavy static PNG layers.
+4. **Programmatic Scripts (Python / Node — Last Resort / Automation Only):**
+   - Reserve `PIL`/`OpenCV`/`rembg`/Node scripts for batch resizing, format conversion, deterministic pixel operations, or when AI image editing is genuinely unavailable or unsuitable.
+5. **Fallback When No Clean Cutout Exists:**
    - Do **not** fake a sloppy jagged box crop around a person's head! Instead, position the subject lower/off-center with clean atmospheric backdrop above and bleed massive display type into the clean negative space, or use a carefully feathered silhouette gradient.
 
 ---
