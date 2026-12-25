@@ -5,6 +5,12 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-26
+
+### Added
+- [`references/s-tier-library-stack.md`](./references/s-tier-library-stack.md): the 20-library S-tier stack (Three.js, GSAP, Spline, Rive, Motion, React Three Fiber, Lenis, Lottie, WebGL, Shaders, OGL, Theatre.js, React Bits, Aceternity UI, Magic UI, shadcn/ui, PixiJS, p5.js, Babylon.js, Anime.js) with the golden rule — never force all 20 into every website; select by concept, performance, and visual direction. Includes one-engine-per-job and smallest-tool rules, proven combinations, website-generation priorities (cinematic 3D + meaningful physics, scroll-driven camera, premium typography, textured realistic materials, mobile interactions, production performance), anti-rules, and a required decision record.
+- Section 33 in `skill.md` routing agents to the stack rules.
+
 ## [1.3.0] - 2026-12-26
 
 ### Added

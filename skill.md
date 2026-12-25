@@ -1882,3 +1882,40 @@ redesign, and audit; run its §12 pre-ship checklist before shipping.
    (8+ word queries), target high-impression / CTR <1% /
    position 8–15, exact-question heading + answer in first
    2 sentences on the already-ranking page; measure before/after.
+
+---
+
+## 33. S-Tier Library Stack (Selection Rules)
+
+**Deep reference:** `references/s-tier-library-stack.md`
+
+> **Golden rule:** S-tier does not mean forcing all 20 libraries
+> into every website. Select the right combination based on the
+> concept, performance, and visual direction.
+
+The 20: Three.js (3D worlds), GSAP (animation + ScrollTrigger),
+Spline (interactive 3D), Rive (interactive vector), Motion (React
+UI animation), React Three Fiber (React 3D), Lenis (smooth
+scroll), Lottie (lightweight animated assets), WebGL (GPU
+graphics), Shaders (custom effects), OGL (lightweight WebGL),
+Theatre.js (cinematic timelines), React Bits / Aceternity UI /
+Magic UI (animated components), shadcn/ui (accessible
+foundations), PixiJS (2D GPU), p5.js (generative), Babylon.js
+(advanced 3D), Anime.js (animation engine).
+
+1. **Concept first, stack second; one engine per job** (one 3D
+   engine, one scroll system, one UI animation system, one
+   component source per component); smallest tool that achieves
+   the effect; check host `package.json` before installing.
+2. **Priorities for every generated website:** cinematic 3D
+   environments and meaningful physics; scroll-driven camera
+   movements and scene transitions; premium typography and strong
+   art direction; textured, realistic materials instead of generic
+   3D shapes; responsive experiences including mobile
+   interactions; optimized rendering and production-ready
+   performance (DPR cap, 60fps, pause off-screen, lazy-init,
+   reduced-motion/static fallback).
+3. **No generic AI-generated landing pages** — Awwwards-level is
+   the aim, verified on real devices, never just claimed.
+4. **Decision record required:** libraries selected + job each
+   does, libraries rejected + why, budget vs measured result.
