@@ -1768,4 +1768,70 @@ steps in order and load only the references relevant to the task:
 8.  **Test every interaction, state transition, viewport & fallback**
     (Sections 14, 18, 19, and validated scenarios in `examples/`).
 
+---
+
+## 29. Content Preservation, Component Arsenal, 3D Asset Vault & Image Fallback
+
+**Deep reference:** `references/content-preservation-and-assets.md`
+**Companion toolkit:** `https://github.com/gokulrajmisox/Gokulraj-templates`
+
+When redesigning any existing website or building a new interface using Gokulraj Templates:
+
+1. **Content Preservation First ("Change the design, not the business"):**
+   The user's existing website content, logo, brand identity, real photography, products, services, genuine testimonials, pricing, contact details, and navigation are the **source of truth**. Map original content to template slots before editing. Never invent business info, fake testimonials, stats, or Lorem Ipsum filler.
+2. **Reuse Before Rebuilding (UI Component Arsenal):**
+   Query `components/catalog.json` and the 10 verified discovery sources (React Bits, Craftwork, unstill, 21st.dev, shadcn/ui, Untitled UI, ReUI, Intent UI, Kibo UI, Animate UI). Verify individual component licenses (notably **MIT + Commons Clause** on React Bits and Animate UI) and install the smallest useful dependency set.
+3. **3,007+ Verified 3D Asset Vault:**
+   Search `assets/3d/catalog/index.json` across 29 categories (Poly Haven, Khronos glTF-Sample-Assets, ToxSam Open Source 3D Assets, Mint CC0 3D Models, local Git LFS snapshots) before creating custom 3D models. Match models strictly to the site's domain, verify per-model licenses, optimize with glTF Transform where needed, and mount **at most one active WebGL canvas** lazily.
+4. **5-Tier Intelligent Image Fallback Engine:**
+   Preserve original website/repo/supplied images first. Fill missing or broken slots only through approved official APIs (Openverse, Wikimedia Commons, Unsplash with attribution/download tracking, Pexels, Pixabay) using subject-specific queries, falling back to a neutral SVG placeholder if unavailable. Never scrape or leave broken images.
+5. **Mandatory Asset Gate:**
+   Verify all licenses, record attribution, optimize every external image and 3D model, and never load unused assets.
+
+---
+
+## 30. 3D Web Experience & Interaction Director
+
+**Deep reference:** `references/3d-web-experience-director.md`
+**Companion rig:** `Gokulraj-templates/components/3d-interactions/ScrollCameraRig.tsx`
+
+> **The Golden Rule:**
+> If removing the 3D makes the website's experience better, the 3D was implemented incorrectly.
+> If the 3D makes the content more understandable, memorable, or engaging without harming usability, it belongs.
+
+Mandatory standards for every 3D website:
+
+1. **Research Before Design (including Reddit):**
+   Search real community discussions (`r/threejs`, `r/webgl`, `r/web_design`, `r/webdev`, `r/Frontend`, `r/creativecoding`, `r/GSAP`, `r/nextjs`, `r/reactjs`, `r/Design`, `r/userexperience`), read original threads and comments, cross-check against official docs, and log findings in the Research Catalogue.
+2. **Scroll-Driven Storytelling & Camera Choreography:**
+   Drive ONE WebGL canvas behind accessible HTML using GSAP ScrollTrigger / Three.js / R3F / Drei (Lenis only when beneficial). Every camera move specifies start, destination, `lookAt`, FOV, scroll range, easing, composition, depth, and purpose. Use `CatmullRomCurve3` splines with averaged look-ahead smoothing. Keep native scrolling intact, reversible forwards & backwards, with zero scroll hijacking.
+3. **Section-by-Section Storyboard:**
+   Plan every section (Hero → Intro → Features → Product/Services → Showcase → Final CTA) before coding, adapting strictly to the user's real business content (Rule #0).
+4. **Lighting-First PBR Art Direction & DOM↔3D Sync:**
+   Order: lighting first → PBR materials (`albedo`, `normal`, `roughness`, `metallic`, `displacement`, `alpha`) → emissive → atmosphere → subtle post-processing. Keep critical text, nav, and CTAs in accessible HTML above WebGL. Guard interactive clicks against drags (`< 6px` pointer travel).
+5. **Mobile Strategy & Adaptive Quality Tiers:**
+   Build a dedicated mobile experience (no forced landscape, no hover-only features, simplified paths, native scroll). Adapt via `HIGH` (DPR `2.0`), `MEDIUM` (DPR `1.5`, baked lighting, no heavy post-FX), and `LOW` (DPR `1.0` or static poster).
+6. **Performance, Disposal, Accessibility & Testing:**
+   Explicitly dispose GPU resources (no leaks), avoid React state updates in `useFrame`, pause off-screen, respect `prefers-reduced-motion` (static poster allowed to skip loading Three.js), verify Chrome/Firefox/Safari/Android/iOS, forward/reverse/fast/touch scroll, WebGL loss, and production build.
+
+---
+
+## 31. Selective Asset Adoption & Zero-Bloat Architecture
+
+**Deep reference:** `references/selective-asset-adoption.md`
+**Companion CLI:** `Gokulraj-templates/scripts/fetch-resource.mjs`
+
+> **Golden Rule:**
+> **The library is a supermarket, not a package deal.**
+> Take only the exact cursor, cards, template entry files, animations, or single GLB models requested — never the entire warehouse.
+
+1. **Never clone or install the entire collection** just to reuse one component, template, or model.
+2. **User-directed & targeted selection first:** Retrieve only requested resources via `scripts/fetch-resource.mjs` (`--component`, `--model --profile lite|standard|ultra`, `--template`, `--list`).
+3. **On-demand GLB delivery:** Pull only the selected model ID and single required quality variant (`lite`, `standard`, or `ultra`), never unused variants or the entire 1,000+ model pack by default.
+4. **Dependency isolation:** Inspect the host `package.json` first, reuse already-installed libraries, and install only missing dependencies required by the selected resource.
+5. **Storage & performance budget:** Track actual downloaded byte size, keep zero unused assets in the final build, delete temporary downloads after integration, and lazy-load heavy assets.
+
+
+
+
 

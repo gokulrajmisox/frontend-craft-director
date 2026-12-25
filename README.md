@@ -176,7 +176,10 @@ frontend-craft-director/
 │   ├── hero-composition.md                   # Massive typography behind main character (3-layer stack)
 │   ├── motion-engineering.md                 # Spring/easing tokens, interruptibility & compositor rules
 │   ├── interaction-patterns.md               # 13 motion-engineered interaction patterns + code
-│   └── cursor-effects.md                     # 36 Ways to Move a Cursor (all 38 effects + shared engine)
+│   ├── cursor-effects.md                     # 36 Ways to Move a Cursor (all 38 effects + shared engine)
+│   ├── content-preservation-and-assets.md    # Rule #0 content preservation, UI Arsenal, 3D Vault & image fallback
+│   ├── 3d-web-experience-director.md         # Scroll storytelling, camera splines, Reddit research & quality tiers
+│   └── selective-asset-adoption.md           # Zero-bloat supermarket model, on-demand GLBs & dependency isolation
 ├── examples/                                 # Working implementations, scenario briefs & blueprints
 │   ├── kinetic-typography/                   # Working kinetic typography React/TS/CSS module
 │   ├── hero-character-overlap/               # Working 3-layer character-overlap hero module
