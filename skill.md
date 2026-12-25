@@ -1814,6 +1814,24 @@ Mandatory standards for every 3D website:
 6. **Performance, Disposal, Accessibility & Testing:**
    Explicitly dispose GPU resources (no leaks), avoid React state updates in `useFrame`, pause off-screen, respect `prefers-reduced-motion` (static poster allowed to skip loading Three.js), verify Chrome/Firefox/Safari/Android/iOS, forward/reverse/fast/touch scroll, WebGL loss, and production build.
 
+---
+
+## 31. Selective Asset Adoption & Zero-Bloat Architecture
+
+**Deep reference:** `references/selective-asset-adoption.md`
+**Companion CLI:** `Gokulraj-templates/scripts/fetch-resource.mjs`
+
+> **Golden Rule:**
+> **The library is a supermarket, not a package deal.**
+> Take only the exact cursor, cards, template entry files, animations, or single GLB models requested — never the entire warehouse.
+
+1. **Never clone or install the entire collection** just to reuse one component, template, or model.
+2. **User-directed & targeted selection first:** Retrieve only requested resources via `scripts/fetch-resource.mjs` (`--component`, `--model --profile lite|standard|ultra`, `--template`, `--list`).
+3. **On-demand GLB delivery:** Pull only the selected model ID and single required quality variant (`lite`, `standard`, or `ultra`), never unused variants or the entire 1,000+ model pack by default.
+4. **Dependency isolation:** Inspect the host `package.json` first, reuse already-installed libraries, and install only missing dependencies required by the selected resource.
+5. **Storage & performance budget:** Track actual downloaded byte size, keep zero unused assets in the final build, delete temporary downloads after integration, and lazy-load heavy assets.
+
+
 
 
 
