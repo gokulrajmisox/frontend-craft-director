@@ -1754,19 +1754,19 @@ steps in order and load only the references relevant to the task:
 3.  **Choose typography and palette intentionally**
     (`references/typography-direction.md`,
     `references/color-art-direction.md`).
-4.  **Design a strong hero composition**
-    (`references/hero-composition.md`, Section 16.1, Section 24.1).
-5.  **Select meaningful interaction patterns & transitions**
-    (`references/interaction-patterns.md`, Section 17,
-    `references/section-transition-direction.md`).
+4.  **Design a strong hero composition & select the right image tool**
+    (`references/hero-composition.md`, Section 16.1, Section 24.1, **Section 35**).
+5.  **Discover/integrate real components & write the section transition plan**
+    (`components/catalog.json`, `references/interaction-patterns.md`, Section 17,
+    `references/section-transition-direction.md`, **Section 34**).
 6.  **Use cursor effects or 3D only where they improve the experience**
     (`references/cursor-effects.md`,
     `references/cinematic-3d-art-direction.md`,
     `references/keyword-to-cinematic-3d.md`).
 7.  **Implement accessible, interruptible, responsive motion**
     (`references/motion-engineering.md`, Sections 7–10).
-8.  **Test every interaction, state transition, viewport & fallback**
-    (Sections 14, 18, 19, and validated scenarios in `examples/`).
+8.  **Run evidence-based verification across interactions, scroll reversal, viewports & fallbacks**
+    (Sections 14, 18, 19, **Section 34.4**, `prompts/interaction-audit.md`, and validated scenarios in `examples/`).
 
 ---
 
@@ -1919,3 +1919,61 @@ foundations), PixiJS (2D GPU), p5.js (generative), Babylon.js
    the aim, verified on real devices, never just claimed.
 4. **Decision record required:** libraries selected + job each
    does, libraries rejected + why, budget vs measured result.
+
+---
+
+## 34. Component Utilization, Section-Plan Motion Enforcement & Evidence Audit
+
+**Companion library:** `https://github.com/gokulrajmisox/Gokulraj-templates/tree/main/components`
+**Executable verifier:** `Gokulraj-templates/scripts/audit-implementation.mjs` (`npm run audit`)
+
+Stops agents from glancing at catalog names and shipping static, generic pages.
+
+1. **Mandatory component discovery & real source adoption:**
+   - Before implementing, actually inspect `components/catalog.json` (source of truth), `documentation/component-arsenal.md`, and `previews/`.
+   - **Retrieve real source files** via `scripts/fetch-resource.mjs` (never fake usage by copying CSS class names or reinventing an existing component). Inspect dependencies, variants, and usage instructions, then customize colors, typography, dimensions, and easing to fit the project's art direction.
+   - Explore suitable patterns across **the entire experience** (not just the hero): cursors/pointer interactions, animated buttons, interactive cards & image reveals, navigation & mobile menus, typography effects, scroll reveals & stagger, section transitions, micro-interactions, loading states, and interactive galleries/showcases.
+   - **Adoption priority:** (1) existing Gokulraj Templates component → (2) matching template animation/interaction → (3) preferred single library component (`React Bits`, `GSAP`, `Motion`, `Rive`, `Aceternity UI`, etc. — one engine per job per Section 33) → (4) custom code only when nothing reusable fits.
+2. **Required section-by-section transition plan (written BEFORE coding):**
+   Every section (including Hero → Footer) must declare:
+   | Section | Entrance behavior | Exit / handoff to next section | Scroll reversal | Mobile behavior | Reduced-motion fallback |
+   |---|---|---|---|---|---|
+   Select cohesive styles from Section 21 (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back, Shared Elements) and **verify both forward and reverse scroll in the rendered browser** — never rely on source code alone.
+3. **Buttons & interactions must never feel default:**
+   - Never leave browser-default or generic static buttons. Use distinctive interactive variants (`magnetic`, `arrow-reveal`, `text-swap`, `liquid`, `gooey`, `animated-border`, `tactile-3d`, `icon-transition`, `elastic`).
+   - Every interactive button requires: hover feedback, active/pressed feedback, `:focus-visible`, disabled/loading state where applicable, and a **real functional action** (never animate dead buttons).
+4. **Evidence-based pre-delivery audit (a checkbox is NOT proof):**
+   Before reporting completion, run `node scripts/audit-implementation.mjs <target>` (plus live browser inspection) and record concrete evidence — actual source paths, component imports, rendered behavior, and screenshots — covering:
+   - Component discovery & real source integration.
+   - Functional button & navigation interactions.
+   - Section entrance & exit transitions.
+   - Scroll-direction reversal.
+   - Image editing tool selection provenance (Section 35).
+   - Mobile & touch behavior (`375px`, `>= 44px` tap targets, zero horizontal overflow).
+   - Reduced-motion accessibility (`prefers-reduced-motion: reduce`).
+   - Performance, zero technical leakage (no `.glb`/filenames/`Drag to orbit` in UI), and zero duplicate dependencies.
+
+---
+
+## 35. AI Image Editing Priority & Tool Selection
+
+Governs image preparation, background removal, compositing, and hero art direction across all templates, agents, and future projects.
+
+1. **Inspect actual tool access first:** Check which image-generation/editing tools are genuinely available in the environment before building custom scripts. Never claim an image was edited with an unavailable tool.
+2. **Choose the right tool for the task:**
+
+   | Task | Preferred Tool | Avoid Unless Necessary |
+   |---|---|---|
+   | Background removal, subject isolation, object removal, cleanup, image extension, visual reconstruction | **AI image editing** (e.g., Nano Banana / available image-edit model) preserving original subject identity, proportions, textures & photographic quality | Writing ad-hoc `PIL`, `OpenCV`, or `rembg` scripts when an AI editor can do it cleanly |
+   | Layout, typography, masks, blending, clipping, simple overlays | **CSS** (`clip-path`, `mask-image`, `mix-blend-mode`, `radial-gradient`) | Generating redundant intermediate raster files |
+   | Dynamic halftone, displacement, dithering, procedural textures, interactive image effects | **WebGL / GLSL shaders** (or lightweight Canvas 2D when justified) | Heavy static bitmaps for reactive effects |
+   | Batch processing, deterministic pixel ops, metadata/resize automation, or when AI editing is unavailable/unsuitable | **Python / Node scripts** | Using scripts as the default first resort for creative subject cleanup |
+
+3. **Hero image art direction:**
+   - Prioritize large, high-quality photographic subjects (`90svh–100svh`).
+   - Use isolated foreground subjects + independent background plates when composition benefits (`references/hero-composition.md` Section 4).
+   - Let oversized heavy serif/display typography overlap or sit cleanly **behind** the subject.
+   - Extract and reuse colors directly from the actual photograph (`references/color-art-direction.md`).
+   - Apply halftone and editorial textures without destroying photographic detail.
+4. **Efficiency:** Never recreate an image from scratch when editing the original suffices; avoid unnecessary intermediate files and scripts.
+
