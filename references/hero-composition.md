@@ -2,7 +2,11 @@
 
 **Canonical skill:** [`skill.md`](../skill.md) (Sections 3.4, 16.1, 16.2, 21, 24)
 
-The hero is the single highest-leverage visual moment on an editorial, portfolio, cultural, or flagship product website. This module enforces **composition-led hero architecture**—specifically placing **massive, expressive typography behind the main character or foreground subject** to create authentic cinematic depth without generic SaaS templates.
+The hero is the single highest-leverage visual moment on an editorial, portfolio, cultural, or flagship product website.
+
+> **Template-First Priority:** Always reuse a complete matching Gokulraj Template or Awwwards hero composition first (~85–95% preserved design language). Use this custom **Editorial Halftone Hero: Photo-Into-Paper** composition **as a fallback** when no suitable existing hero reference fits — halftone is not mandatory on every website.
+
+This module enforces **composition-led fallback hero architecture**—specifically placing **massive, expressive typography behind an oversized corner/edge-anchored subject** paired with an organic **halftone photo-into-paper dissolve**.
 
 ---
 
