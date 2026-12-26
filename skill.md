@@ -1976,4 +1976,10 @@ Governs image preparation, background removal, compositing, and hero art directi
    - Extract and reuse colors directly from the actual photograph (`references/color-art-direction.md`).
    - Apply halftone and editorial textures without destroying photographic detail.
 4. **Efficiency:** Never recreate an image from scratch when editing the original suffices; avoid unnecessary intermediate files and scripts.
+5. **Global Halftone Rendering System (Actual Halftone, NOT Fake CSS Dots):**
+   - **Real image processing only:** Transform actual photograph pixels via WebGL/GLSL fragment shaders or Canvas 2D `ImageData` luminance-to-dot conversion (companion engine: `Gokulraj-templates/components/halftone/` — `HalftoneImage`, `renderHalftone`).
+   - **7 supported styles:** `AM` (angled screen-print dot grid), `FM` (stochastic stippled breakup / risograph), `CMYK` (4-plate subtractive separation with registration offset), `Duotone` (two-ink printing), `Monochrome` (single-ink tonal screen), `Gradient` (smooth transition between crisp photo pixels and halftone breakup), `Threshold` (high-contrast editorial print separation).
+   - **Material & print quality:** Reproduce ink grain, paper fiber tooth, slight edge bleed, organic tonal breakup, plate registration offset, and rich shadow density. Use separate halftone layers for foreground photography and background artwork blended through luminance masks — never one generic dot texture over everything.
+   - **Strict prohibitions:** NEVER substitute halftone with a repeating CSS `radial-gradient` dotted background, scatter random dots over an untouched photograph, apply generic grain and call it halftone, force halftone onto every section regardless of art direction, or confuse typography/text-behind-subject layering with halftone rendering.
+   - **Acceptance test:** Render an ordinary photograph through the halftone engine — the output must visibly transform the photograph's own pixels into convincing printed artwork where tonal information is carried by dot structure, with a graceful Canvas 2D pixel-processing fallback when WebGL is unavailable and explicit GPU disposal.
 

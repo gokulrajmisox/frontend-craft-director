@@ -62,10 +62,10 @@ Check which image-editing tools are **actually available** before building a pip
 1. **AI Image Editing First (Best Quality — Preferred When Available):**
    - Use an available AI image-editing model (e.g., Nano Banana or equivalent) for background cleanup, subject isolation, object removal, and image extension — preserving the original subject's identity, proportions, textures, and photographic quality instead of recreating from scratch or writing ad-hoc `PIL`/`OpenCV`/`rembg` scripts.
    - Stack cleanly as a dual-plate hero: Layer 0 uncut photo (or seamless palette-matched studio backdrop) → Layer 1 massive serif/display typography (`z-10`) → Layer 2 transparent WebP/PNG cutout (`z-20`, identical `object-fit` + `object-position` + bounding box, `pointer-events: none`).
-2. **CSS Masks & Blending (Layout & Simple Treatments):**
-   - Use CSS (`clip-path`, `mask-image`, `mix-blend-mode`, `radial-gradient`) for layout framing, crisp geometric silhouettes, typography overlap masks, and subtle tonal halftone overlays without generating unnecessary intermediate raster files.
-3. **WebGL / GLSL Shaders (Dynamic Effects):**
-   - Use shaders for reactive halftone, displacement, dithering, or interactive image effects rather than heavy static PNG layers.
+2. **CSS Masks & Blending (Layout & Framing Only — NOT Halftone):**
+   - Use CSS (`clip-path`, `mask-image`, `mix-blend-mode`) for layout framing, crisp geometric silhouettes, and typography overlap masks. **Never** use CSS `radial-gradient` dot backgrounds as a substitute for halftone rendering.
+3. **WebGL / GLSL Shaders & Canvas 2D (Actual Halftone & Dynamic Effects):**
+   - Render authentic halftone (`AM`, `FM`, `CMYK`, `Duotone`, `Monochrome`, `Gradient`, `Threshold`) directly on actual image pixels with luminance-to-dot conversion, ink grain, bleed, and registration character (see `skill.md` Section 35.5 and `Gokulraj-templates/components/halftone/`). Provide a Canvas 2D pixel-processing fallback when WebGL is unavailable.
 4. **Programmatic Scripts (Python / Node — Last Resort / Automation Only):**
    - Reserve `PIL`/`OpenCV`/`rembg`/Node scripts for batch resizing, format conversion, deterministic pixel operations, or when AI image editing is genuinely unavailable or unsuitable.
 5. **Fallback When No Clean Cutout Exists:**
