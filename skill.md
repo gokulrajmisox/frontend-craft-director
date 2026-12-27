@@ -1984,3 +1984,20 @@ Governs image preparation, background removal, compositing, and hero art directi
    - **Strict prohibitions:** NEVER substitute halftone with a repeating CSS `radial-gradient` dotted background, scatter random dots over an untouched photograph, apply generic grain and call it halftone, force halftone onto every section regardless of art direction, or confuse typography/text-behind-subject layering with halftone rendering.
    - **Acceptance test:** Render an ordinary photograph through the halftone engine — the output must visibly transform the photograph's own pixels into convincing printed artwork where tonal information is carried by dot structure (dissolving organically into paper for hero fallbacks), with a graceful Canvas 2D pixel-processing fallback when WebGL is unavailable and explicit GPU disposal.
 
+---
+
+## 36. Named Design & Motion System
+
+**Full rulebook:** [`references/named-design-motion-rules.md`](./references/named-design-motion-rules.md)
+**Companion implementations:** `Gokulraj-templates/components/microinteractions/` + **Unslop Hero** & **App Hierarchy Dashboard** templates.
+
+**Core principle:** Never prompt only *"make it modern"*, *"make it premium"*, or *"make it Awwwards-level."* Always name the exact hierarchy, layout, typography, media, motion, and micro-interaction decisions before building.
+
+1. **Deduplicated with Sections 32–35:** Builds directly on `ux-design-rules.md` (§32), `s-tier-library-stack.md` (§33), component/motion enforcement (§34), and Template-First / image editing (§35). Reconciles easing explicitly: compact UI enter/exit (`<300ms`) uses custom `ease-out`; large overlay dismissal may use faster `ease-in` per §32 (`ux-design-rules.md §3.3`); on-screen movement uses `ease-in-out`; `linear` is strictly for progress bars and spinners.
+2. **Design & layout contract:** One dominant element wins first with clear secondary step-down and a 1-second primary action; 8-pt spacing grid; max 3–4 font sizes with a distinctive brand-matched typeface; spread hero composition; simple header; full-bleed imagery placed inside the scene; layered glass only where it improves readability with a clear light source; separate `375px` mobile recomposition.
+3. **11-step Hero Unslop Sequence:** Remove eyebrow → cut clutter → change typeface → fix type scale → full-screen media → spread layout → simplify header → optional short preloader → eased text reveal → optional media switch → separate mobile verification.
+4. **Practical UI animation rules:** `:active` `scale(0.97)`; enter from `scale(0.95) + opacity: 0` (never `scale(0)`); instant warm subsequent tooltips; trigger-anchored `transform-origin`; `<300ms` normal UI motion; no keyboard-driven movement animation; no hover animation on high-frequency controls; move child instead of parent on hover; `>=44px` tap targets; `@media (hover: hover) and (pointer: fine)` hover guard; `~2px` blur icon crossfades; `~0.07s` stagger; `popLayout` in-place swaps; curved arc travel with peak scale + shadow; odometer rolling numbers; `transform`/`opacity` first; scoped `will-change`; universal `prefers-reduced-motion`.
+5. **10 named micro-interactions:** `Toggle squash`, `Hold-to-delete`, `Gliding tab`, `Menu-from-button`, `Skeleton handoff`, `Button-to-progress`, `Search unroll`, `Drag tilt`, `Elastic pull`, and `Liquid heart`.
+6. **15-item pass/fail audit:** Execute [`references/named-design-motion-rules.md §9`](./references/named-design-motion-rules.md) with concrete implementation evidence before declaring any site or app shell complete.
+
+

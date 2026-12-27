@@ -5,6 +5,12 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-27
+
+### Added
+- [`references/named-design-motion-rules.md`](./references/named-design-motion-rules.md): complete **Named Design & Motion System** covering visual hierarchy, 8-pt layout & spacing, 3–4 size typography discipline, media & directional depth, the 11-step Hero Unslop Sequence, 21 practical UI animation rules (incl. `:active` `0.97`, `scale(0.95)` entrances, warm tooltips, trigger-anchored `transform-origin`, fine-pointer hover guard, `~2px` icon crossfade blur, `~0.07s` stagger, `popLayout` swaps, arc travel paths, odometer rolling numbers, and universal reduced motion), 10 named micro-interactions (`Toggle squash`, `Hold-to-delete`, `Gliding tab`, `Menu-from-button`, `Skeleton handoff`, `Button-to-progress`, `Search unroll`, `Drag tilt`, `Elastic pull`, `Liquid heart`), restraint & accessibility rules, explicit deduplication & easing reconciliation with Sections 32–35, and a 15-item pass/fail audit checklist.
+- Section 36 in `skill.md` routing agents to `references/named-design-motion-rules.md`.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added
