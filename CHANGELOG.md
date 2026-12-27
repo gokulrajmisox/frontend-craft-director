@@ -5,6 +5,11 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-27
+
+### Added
+- **Section 37 (`skill.md`) & upgraded [`references/content-preservation-and-assets.md §4`](./references/content-preservation-and-assets.md):** **Image Source Rule — HDR Web Images by Default**. User images always win; when omitted, automatically source license-safe HDR real web photography (never empty placeholders or random Google Images hotlinks), `>=2400px` hero long edge, layout/crop lock, headline negative space, photo-derived colors, photorealistic generation fallback for hyper-specific subjects, responsive WebP/AVIF + priority hero loading + zero CLS, attribution logging, and live URL load verification.
+
 ## [1.5.0] - 2026-12-27
 
 ### Added

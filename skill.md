@@ -2000,4 +2000,16 @@ Governs image preparation, background removal, compositing, and hero art directi
 5. **10 named micro-interactions:** `Toggle squash`, `Hold-to-delete`, `Gliding tab`, `Menu-from-button`, `Skeleton handoff`, `Button-to-progress`, `Search unroll`, `Drag tilt`, `Elastic pull`, and `Liquid heart`.
 6. **15-item pass/fail audit:** Execute [`references/named-design-motion-rules.md §9`](./references/named-design-motion-rules.md) with concrete implementation evidence before declaring any site or app shell complete.
 
+---
+
+## 37. Image Source Rule — HDR Web Images by Default
+
+**Authoritative specification:** [`references/content-preservation-and-assets.md §4`](./references/content-preservation-and-assets.md)
+**Companion engine:** `Gokulraj-templates/components/image-fallback/engine.ts` + `SmartImage.tsx`
+
+- **Default rule:** User images given → use user images (never replace). User images not given → automatically source high-quality HDR-style real web photography and finish the design without asking. Never ship empty placeholders, grey boxes, broken image slots, or generic AI-looking filler.
+- **Resolution & craft:** Real photography first with sharp detail, rich dynamic range, strong light/shadow depth, and cinematic color; **minimum `2400px` long edge for hero images** where available; clear category-accurate subject + negative space for headlines over media; extract palette colors from the selected photo; full-bleed hero when supported.
+- **Layout lock & fallback:** Match original image role, crop, `aspect-ratio`, focal point, and position without altering layout. Prefer Unsplash, Pexels, Pixabay, Wikimedia Commons, Openverse, or permitted brand/press assets (**never hotlink random Google Images results**). If no suitable HDR web photo exists for a very specific subject, generate a photorealistic image matching the template crop and art direction (aligned with Section 35).
+- **Delivery, attribution & verification:** Responsive sizes, WebP/AVIF where supported, `loading="lazy"` below the fold, priority loading (`loading="eager"`, `fetchpriority="high"`) for hero media, explicit `width`/`height` or `aspect-ratio` (zero CLS), meaningful `alt` text, recorded license/credit attribution, and verified live URL loads before finishing.
+
 
