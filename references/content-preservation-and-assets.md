@@ -62,14 +62,28 @@ node scripts/search-registry.mjs --vault --animated --limit 10
 
 ---
 
-## 4. 5-Tier Intelligent Website Image Fallback Engine
+## 4. Image Source Rule — HDR Web Images by Default
 
-When an existing image slot is missing or broken, apply this strict priority order:
+**Default behavior:**
+- **User images given** → use the user's images first. Never replace them with stock or web images.
+- **User images NOT given** → automatically source high-quality HDR-style real web photography and complete the design **without asking**. Never leave empty placeholders, grey boxes, broken image slots, or generic AI-looking visuals.
 
-1. Existing image from the user's website.
-2. Existing image from the user's repository / assets folder.
-3. Relevant image from user-supplied resources.
-4. Context-aware search via official approved APIs (Openverse, Wikimedia Commons, Unsplash with hotlinking + attribution + download tracking, Pexels, Pixabay). Never scrape or bypass access controls; never search generic filler phrases like `"beautiful background"`.
-5. Neutral SVG placeholder only when no suitable licensed image is available.
+### Priority Order
 
-Always record source URL, creator, license, attribution requirements, alt text, section, and search query. Never claim an externally sourced image belongs to Gokulraj Templates.
+1. **User's existing website images** (always preserved first).
+2. **Existing repository / local asset files**.
+3. **User-supplied resources** (attached files, Drive, design exports).
+4. **License-safe HDR web photography** via official APIs/press sources (Unsplash, Pexels, Pixabay, Wikimedia Commons, Openverse, or official brand/press assets when permitted). **Never hotlink random Google Images results**, scrape sites, or bypass access controls.
+5. **Photorealistic generated image** when no suitable HDR web photo exists for a very specific subject — matching the template's crop, lighting, and art direction instead of settling for a weak stock photo.
+6. **Neutral inline SVG placeholder** strictly as a last-resort runtime load-error safety net (never as an intentional empty design slot).
+
+### Mandatory Image Quality & Integration Requirements
+
+- **Real photography first:** Avoid obvious AI-generated stock look. Choose sharp detail, rich dynamic range, strong light/shadow depth, and cinematic color.
+- **Hero minimum resolution:** **`2400px` on the long edge** where available.
+- **Preserve template layout:** Match the template's original image role, crop, `aspect-ratio`, focal point, and layout position. Changing the image must never alter the template layout.
+- **Subject & headline space:** Product, food, travel, fashion, architecture, automotive, nature, and lifestyle sites must clearly depict the real subject category (no random abstract filler). Leave negative space for headlines where text sits over media.
+- **Color reuse:** Extract accents, overlays, gradients, and section backgrounds directly from the selected photograph (`color-art-direction.md`).
+- **Full-bleed heroes:** Use full-bleed hero imagery whenever the template supports it.
+- **Delivery & accessibility:** Serve responsive sizes (`srcset`/`sizes`), WebP/AVIF where supported, `loading="lazy"` below the fold, priority loading (`loading="eager"`, `fetchpriority="high"`) for hero media, explicit `width`/`height` or `aspect-ratio` (zero CLS), and meaningful `alt` text.
+- **Attribution & verification:** Record source URL, creator, license, attribution text, alt text, section, and search query in project documentation. **Verify every image URL loads** before finishing and replace broken, low-resolution, watermarked, or off-topic images. Never claim an externally sourced image belongs to Gokulraj Templates.
