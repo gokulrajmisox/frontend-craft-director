@@ -5,6 +5,13 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.2] - 2026-12-27
+
+### Changed
+- **Section 36 (`skill.md`) & [`references/named-design-motion-rules.md`](./references/named-design-motion-rules.md):**
+  - **Mandatory Real Awwwards Templates First:** Require opening and directly adopting real Awwwards template heroes from `Gokulraj-templates` (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `05-hidden-gems/` — e.g. `rejouice-agency`, `cynthia-ugwu-locomotive`, `wibe-fashion-studio`, `dennis-snellenberg-clone`, `zentry-award-winning-clone`, `fizzi-3d-soda`, `iphone-15-jsm`, `basement-scrollytelling`), explicitly banning generic 2-column SaaS split-screen rounded-card hero slop for editorial, artist, fashion, portfolio, and brand sites.
+  - **`LiquidHeart` Geometry & Full-Lobe Fill Guard:** Require `width: max-content; flex-shrink: 0; white-space: nowrap;` on the pill container (preventing numeric counts from spilling outside narrow responsive CSS Grid tracks) and full top-lobe wave lift (`translateY(-8px)` so 100% of both upper heart lobes fill with zero unfilled white crescent).
+
 ## [1.6.1] - 2026-12-27
 
 ### Changed
