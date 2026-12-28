@@ -66,12 +66,12 @@ Execute these 11 steps in order on every newly generated or redesigned hero (cro
 3. **Change the typeface** — replace generic display fonts with a brand-matched typeface.
 4. **Fix the type scale** — lock to 3–4 distinct sizes with clear contrast and line-height.
 5. **Make imagery full-screen where appropriate** — let strong media dominate (`90svh–100svh`).
-6. **Spread the layout** — anchor title, copy, media, and CTA with intentional spatial tension instead of a centered stack.
-7. **Simplify the header** — logo, essential links, one clear action.
+6. **Spread the layout without subject collision** — anchor title, copy, media, and CTA with intentional spatial tension (or an architectural 12-column editorial split) so paragraphs, stacked pills, and buttons **NEVER collide across the subject's face, torso, or focal silhouette**.
+7. **Adopt a real collection navigation pattern** — wire a named navigation system from `Gokulraj-templates/components/navigation/` (`FullScreenNav`, `ExpandingNotchNav`, `MorphingNav`, `TopDrawerNav`, `PageSwitcherNav`, `ExpandingBarNav`, `BottomFloatingNav`, or `SmartHeader`) keeping top chrome simple: logo, essential links, one clear action/menu trigger.
 8. **Add a short preloader only if it improves perceived quality** — fast (`<=900ms`), never blocks content unnecessarily, skipped under `prefers-reduced-motion`.
 9. **Reveal text with refined easing after loading** — clean mask/translate rise with custom `ease-out` and subtle stagger (`~0.07s`).
-10. **Add a media switch only when useful** — clean accessible toggle switching curated scenes/media without layout jump.
-11. **Verify mobile composition separately** — inspect and adjust `375×812` crop, stacking order, CTA reachability, and zero horizontal overflow independently from desktop.
+10. **Add a media switch only when useful** — dock the toggle cleanly on a corner rail without piling copy or extra pills onto the image.
+11. **Verify mobile composition separately** — inspect and adjust `375×812` crop, stacking order (unobstructed focal image + clean typography), CTA reachability, and zero horizontal overflow independently from desktop.
 
 ## 6. Practical UI Animation Rules
 
@@ -114,7 +114,7 @@ AI agents will **not** produce these unless explicitly requested by name. Use th
 | **Search unroll** | `SearchUnroll` | Compact `44px` search icon button smoothly expands into the full input field; Esc clears or collapses and returns focus | Instant expand/collapse |
 | **Drag tilt** | `DragTiltCard` | Card rotates/tilts proportionally to live drag velocity and settles back naturally with damped recovery on release | Static drag/focus feedback, no tilt rotation |
 | **Elastic pull** | `ElasticPull` | Overscroll/pull beyond boundary applies progressive resistance stretch, then snaps back with controlled elasticity | Clamped scroll/indicator feedback, no stretch |
-| **Liquid heart** | `LiquidHeart` | Like/favorite button fills upward like liquid with a restrained splash droplet cue, then settles calmly (`aria-pressed`) | Instant filled/unfilled state swap |
+| **Liquid heart** | `LiquidHeart` | Animated SVG liquid wave crest rises & sloshes inside the heart clip with tactile pop bounce (`1 → 1.24 → 0.94 → 1`), expanding micro-ring, and 6 radial splash droplets, then settles calmly (`aria-pressed`) — never a bare flat `scaleY` rectangle | Instant filled/unfilled state swap |
 
 ## 8. Restraint and Accessibility
 

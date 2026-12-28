@@ -5,6 +5,14 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-27
+
+### Changed
+- **Section 36 (`skill.md`) & [`references/named-design-motion-rules.md`](./references/named-design-motion-rules.md):**
+  - Enforced **Hero Subject Anti-Collision** — never overlay paragraphs or stacked button pills across a photographic subject's face, torso, or focal silhouette; require unobstructed negative space or an architectural editorial split/rail.
+  - Required real navigation pattern adoption from `Gokulraj-templates/components/navigation/` (`FullScreenNav`, `ExpandingNotchNav`, `SmartHeader`, etc.) and coherent full-collection synthesis (navigation, buttons, cards, cursors, showcase, microinteractions).
+  - Upgraded the `Liquid heart` specification to require a real animated SVG liquid wave crest rising & sloshing inside the heart clip, tactile pop bounce, and radial splash droplets settling calm (rejecting bare `scaleY` rectangles).
+
 ## [1.6.0] - 2026-12-27
 
 ### Added
