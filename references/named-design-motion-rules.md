@@ -54,14 +54,15 @@ This rulebook sharpens and operationalizes rules already introduced elsewhere in
 - **Subject inside the scene:** Place imagery directly into the environment/canvas instead of trapping every asset inside a generic small rounded card.
 - **Selective layered glass:** Use translucent glass layers (`backdrop-filter`) only where they measurably improve foreground hierarchy and text legibility over live media — never scatter glass cards over flat backgrounds.
 - **Directional ambient light & shadow:** Give depth a coherent light source — combine subtle directional contact shadows, soft ambient elevation, and tasteful blur layers rather than flat uniform drop shadows.
-- **Optional hero media switch:** Offer a user-controlled background/scene switch (e.g. still look / motion loop / alternate lighting) when it genuinely enriches exploration.
+- **Single decisive hero media by default (no mandatory multi-image switcher):** Most strong heroes work best with **one** commanding photograph, video, typographic stage, or 3D scene matching the selected template. Add a multi-image hero scene switcher (`2–3` cycling images) **only** when the selected template or user explicitly wants scene switching — never bolt a 3-photo switcher + dot rail onto every website.
 - **Performance & mobile discipline:** Serve responsive sizes, explicit `aspect-ratio` (zero CLS), compressed assets, lazy-loading below the fold, and crisp mobile focal crops (`object-position`).
 
-## 5. Hero Unslop Sequence (Templates First → Other Styles Allowed · Strict UX & Real Components)
+## 5. Hero Unslop Sequence (Diverse Templates First → Zero Hero Repetition · Strict UX & Real Components)
 
-**STEP 0 — Templates first, then other styles when templates aren't enough:**
-1. **Check existing templates first:** Search `Gokulraj-templates` (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/` — e.g. `rejouice-agency`, `cynthia-ugwu-locomotive`, `wibe-fashion-studio`, `dennis-snellenberg-clone`, `zentry-award-winning-clone`, `fizzi-3d-soda`, `iphone-15-jsm`, `basement-scrollytelling`, or `templates/landing-pages/unslop-hero/`) and directly adopt a matching template when one fits the project.
-2. **Other UI styles allowed when templates are not enough:** UI style is **flexible** — if no existing template matches the concept, freely craft another intentional visual style (editorial, luxury minimal, Swiss/brutalist, halftone photo-into-paper, kinetic typography, interactive 3D/WebGL, dashboard/SaaS, experimental art direction, etc.). What stays **strictly prohibited** is low-effort generic AI slop (e.g., lazy 2-column SaaS split-screen hero with left-stacked boilerplate text + right rounded-rectangle photo box on editorial/artist/fashion/brand sites).
+**STEP 0 — Pick a genuinely fitting template from the 275-template library (STOP repeating one hero style):**
+1. **Hard Anti-Repetition Rule (No Cookie-Cutter 3-Image Poster Default):** NEVER stamp the same hero layout onto every website. Specifically, do **NOT** default to a full-bleed 2–3 image rotating scene-switcher + bottom wordmark + side dot rail (`templates/landing-pages/unslop-hero/` / `rejouice-agency` pattern) across unrelated projects. `UnslopHero` is **only 1 of 275 reference templates** — not the default hero formula.
+2. **Query and inspect actual template hero source files first:** Search `Gokulraj-templates/registry/templates-index.json` via `node scripts/search-registry.mjs` across all 7 collections (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/`), shortlist **2–3 distinct templates** that match the brand's actual category (fashion lookbook, editorial magazine, portfolio, agency, SaaS/dev tool, 3D product, gaming, architecture, etc.), **open the chosen template's real hero source file**, and adopt **its actual hero architecture, composition, and image count**.
+3. **Other UI styles allowed when templates are not enough:** UI style is **flexible** — if no existing template matches the concept, freely craft another intentional visual style (editorial, luxury minimal, Swiss/brutalist, halftone photo-into-paper, kinetic typography, interactive 3D/WebGL, dashboard/SaaS, experimental art direction, etc.). What stays **strictly prohibited** is low-effort generic AI slop (e.g., lazy 2-column SaaS split-screen hero with left-stacked boilerplate text + right rounded-rectangle photo box on editorial/artist/fashion/brand sites).
 
 Then enforce these 11 strict UX & craft checks on every adapted or custom-styled hero:
 
@@ -69,12 +70,12 @@ Then enforce these 11 strict UX & craft checks on every adapted or custom-styled
 2. **Cut clutter** — strip extra badges, floating pills, stats strips, and filler paragraphs.
 3. **Change the typeface** — replace generic display fonts with a brand-matched typeface.
 4. **Fix the type scale** — lock to 3–4 distinct sizes with clear contrast and line-height.
-5. **Give media commanding presence** — let strong photography/video breathe (full-bleed `100svh` poster or intentional editorial framing, never trapped in a generic rounded card box).
+5. **Give media commanding presence** — match the selected template's real hero framing (single decisive photo, editorial spread, kinetic type stage, 3D/WebGL canvas, or full-bleed poster — never trapped in a generic rounded card box).
 6. **Spread the layout without subject collision (Strict UX)** — anchor wordmark/title, copy, media, and CTA with intentional spatial grammar so paragraphs, stacked pills, and buttons **NEVER collide across the subject's face, torso, or focal silhouette**.
 7. **Strictly adopt real desktop + mobile navigation patterns** — wire real navigation from `Gokulraj-templates/components/navigation/` for desktop (`FullScreenNav`, `ExpandingNotchNav`, `MorphingNav`, `TopDrawerNav`, `PageSwitcherNav`, `ExpandingBarNav`, `BottomFloatingNav`, or `SmartHeader`) and `components/tab-bar/` for mobile (`ShrinkingTabBar`, `FloatingPillTabBar`, `GrowingMenuTabBar`, `SwipeTabs`, `BottomSearchBar`, `PushDrawer`, etc.), keeping top chrome clear and uncluttered.
 8. **Add a short preloader only if it improves perceived quality** — fast (`<=900ms`), never blocks content unnecessarily, skipped under `prefers-reduced-motion`.
 9. **Reveal text with refined easing after loading** — clean mask/translate rise with custom `ease-out` and subtle stagger (`~0.07s`).
-10. **Add a media switch only when useful** — dock the toggle cleanly on a corner rail without piling copy or extra pills onto the image.
+10. **Keep hero controls minimal (NO default 3-image switcher)** — do **NOT** add a 2–3 image scene switcher or side dot rail by default; only include a media switch when the chosen template or user explicitly requires scene switching, and dock it cleanly without cluttering the subject.
 11. **Verify mobile composition separately (Strict UX)** — inspect and adjust `375×812` crop, stacking order (unobstructed focal image + clean typography), thumb-reachable navigation, `>=44px` tap targets, and zero horizontal overflow independently from desktop.
 
 ## 6. Practical UI Animation Rules
@@ -139,7 +140,7 @@ Run before declaring any page, app shell, or interactive module complete. Record
 | 3 | One-second primary action | Primary CTA is identifiable within 1 second with clear secondary step-down |
 | 4 | 8-point spacing grid | Layout padding, gaps, and section rhythm use 8pt multiples (`4px` optical only) |
 | 5 | Type scale discipline | Distinctive brand-matched typeface; max 3–4 font sizes per surface defined as tokens |
-| 6 | Hero Unslop Sequence | Unnecessary eyebrow removed, clutter cut, media full-bleed/strong, spread layout, simple header |
+| 6 | Hero diversity & Unslop Sequence | Hero matches a domain-appropriate template from the 275-template library (NOT a recycled 3-image switcher poster by habit); unnecessary eyebrow removed, clutter cut, commanding media, spread layout, simple header |
 | 7 | Separate mobile recomposition | Verified at `375×812` independently — recomposed layout, zero horizontal overflow |
 | 8 | Media & directional depth | Strong imagery placed in scene (no small-card jail); layered glass only for readability; coherent light source |
 | 9 | `:active` & entrance physics | Buttons press to `scale(0.97)`; entrances start at `scale(0.95) + opacity: 0` (never `scale(0)`) |

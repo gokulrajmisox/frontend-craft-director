@@ -5,6 +5,14 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - 2026-12-29
+
+### Changed
+- **Hard Anti-Repetition & Multi-Template Hero Diversity (`skill.md` Section 1.0 & Section 36, `references/named-design-motion-rules.md §§4, 5, 9`, `README.md`):**
+  - Explicitly banned recycling one default hero style across different websites — specifically prohibiting defaulting to a **2–3 image rotating background switcher + bottom wordmark + side dot rail** (`UnslopHero` / `rejouice-agency` poster pattern) for every project.
+  - Demoted `templates/landing-pages/unslop-hero/` explicitly to **1 of 275** reference templates, and made multi-image hero switchers strictly optional (use one decisive visual, typographic stage, editorial grid, 3D scene, or SaaS canvas matching the selected template unless the template or user explicitly wants scene switching).
+  - Required querying `Gokulraj-templates/registry/templates-index.json` via `scripts/search-registry.mjs`, shortlisting 2–3 genuinely distinct templates for the domain, opening the chosen template's real hero source files, and adopting its actual hero architecture and image count.
+
 ## [1.7.0] - 2026-12-29
 
 ### Changed
