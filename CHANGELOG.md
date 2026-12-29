@@ -5,6 +5,14 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-29
+
+### Changed
+- **Authoritative 3-Tier Rule Scope (`skill.md` Section 1.0, Sections 34 & 36, `references/named-design-motion-rules.md §5`, `README.md`):**
+  - **Flexible UI / Visual Direction (Templates First → Other Styles Allowed):** Clarified that we can build any visual UI style — check and directly adopt matching `Gokulraj-templates` first, and freely use other intentional visual styles whenever existing templates are not enough (removing any impression that every site is locked into a single aesthetic or hero formula).
+  - **Strict Rules Apply to UX Only:** Clarified that non-negotiable hard rules govern UX (hierarchy, 1-second primary action, 15 UX laws, mobile `375px` & desktop recomposition, `>=44px` tap targets, zero subject-face collision, keyboard/ARIA accessibility, reduced motion, zero CLS, form hygiene, content preservation, HDR real imagery default, and zero technical leakage) — not arbitrary visual style dogma.
+  - **Strictly Enforce Real Components, Navigations (Desktop & Mobile), Buttons, Cards, Page & Section Transitions & Animations:** Required adopting and theming real implementations from `Gokulraj-templates/components/` (`navigation/`, `tab-bar/`, `buttons/`, `cards/`, `page-transitions/`, `microinteractions/`, `cursors/`, `primitives/`, `showcase/`, `typography/`, `ecommerce/`, `data-table/`, plus `halftone/` and `3d-interactions/` where fitting) across both template-based and custom-styled UIs.
+
 ## [1.6.2] - 2026-12-27
 
 ### Changed
