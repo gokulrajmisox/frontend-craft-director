@@ -1,6 +1,6 @@
 # Frontend Craft Director
 
-[![Version](https://img.shields.io/badge/version-v1.7.0-111111?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.7.1-111111?style=flat-square)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat-square)](./LICENSE)
 [![Format: Markdown Skill](https://img.shields.io/badge/format-Markdown%20Skill-111111?style=flat-square)](./skill.md)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-111111?style=flat-square)](#project-structure)
@@ -8,7 +8,7 @@
 **A production-grade frontend engineering and creative direction skill that teaches AI coding agents to build distinctive, cinematic, accessible, responsive, high-performance interfaces without generic AI-generated design patterns.**
 
 **Core Rule Scope (`Section 1.0`):**
-- **UI / Visual Style is flexible:** Start from existing templates in [`Gokulraj-templates`](https://github.com/gokulrajmisox/Gokulraj-templates); when templates are not enough for the concept, freely use other intentional visual styles (never locked to a single look).
+- **UI / Visual Style is flexible (Zero Hero Repetition):** Query and adopt genuinely fitting templates from all **275 templates** in [`Gokulraj-templates`](https://github.com/gokulrajmisox/Gokulraj-templates) first (never recycle one 3-image switcher poster hero across every site); when templates are not enough for the concept, freely use other intentional visual styles.
 - **Strict rules apply to UX only:** Visual hierarchy, 15 UX laws, mobile (`375px`) & desktop usability, accessibility, reduced motion, zero CLS, content preservation, HDR real imagery default, and zero technical leakage.
 - **Strictly use real components & motion craft:** Always adopt and theme real implementations from `Gokulraj-templates/components/` for desktop & mobile navigation (`navigation/`, `tab-bar/`), buttons (`buttons/`), cards (`cards/`), page & section transitions (`page-transitions/` + Section 21), and animations/micro-interactions (`microinteractions/`, `cursors/`, `primitives/`, `showcase/`).
 
