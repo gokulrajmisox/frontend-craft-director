@@ -57,23 +57,25 @@ This rulebook sharpens and operationalizes rules already introduced elsewhere in
 - **Optional hero media switch:** Offer a user-controlled background/scene switch (e.g. still look / motion loop / alternate lighting) when it genuinely enriches exploration.
 - **Performance & mobile discipline:** Serve responsive sizes, explicit `aspect-ratio` (zero CLS), compressed assets, lazy-loading below the fold, and crisp mobile focal crops (`object-position`).
 
-## 5. Hero Unslop Sequence (Use Real Awwwards Templates First)
+## 5. Hero Unslop Sequence (Templates First → Other Styles Allowed · Strict UX & Real Components)
 
-**MANDATORY STEP 0 — Adopt a real Awwwards template hero directly:** Before designing or assembling any hero, inspect and directly adopt a real Awwwards template hero from `Gokulraj-templates` (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, or `05-hidden-gems/` — e.g. `01-awwwards-clones/rejouice-agency`, `01-awwwards-clones/cynthia-ugwu-locomotive`, `03-fashion-agency/wibe-fashion-studio`, `01-awwwards-clones/dennis-snellenberg-clone`, `01-awwwards-clones/zentry-award-winning-clone`, `01-awwwards-clones/fizzi-3d-soda`, `02-apple-product/iphone-15-jsm`, `05-hidden-gems/basement-scrollytelling`) or the Rejouice-derived `templates/landing-pages/unslop-hero/`. **NEVER hand-build a generic 2-column SaaS split-screen hero (left-stacked headline/paragraph/buttons + right rounded-rectangle photo box) for editorial, artist, music, fashion, portfolio, or brand websites.**
+**STEP 0 — Templates first, then other styles when templates aren't enough:**
+1. **Check existing templates first:** Search `Gokulraj-templates` (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/` — e.g. `rejouice-agency`, `cynthia-ugwu-locomotive`, `wibe-fashion-studio`, `dennis-snellenberg-clone`, `zentry-award-winning-clone`, `fizzi-3d-soda`, `iphone-15-jsm`, `basement-scrollytelling`, or `templates/landing-pages/unslop-hero/`) and directly adopt a matching template when one fits the project.
+2. **Other UI styles allowed when templates are not enough:** UI style is **flexible** — if no existing template matches the concept, freely craft another intentional visual style (editorial, luxury minimal, Swiss/brutalist, halftone photo-into-paper, kinetic typography, interactive 3D/WebGL, dashboard/SaaS, experimental art direction, etc.). What stays **strictly prohibited** is low-effort generic AI slop (e.g., lazy 2-column SaaS split-screen hero with left-stacked boilerplate text + right rounded-rectangle photo box on editorial/artist/fashion/brand sites).
 
-Then verify these 11 steps in order on every adapted or newly built hero (cross-reference Section 35 Template-First priority):
+Then enforce these 11 strict UX & craft checks on every adapted or custom-styled hero:
 
 1. **Remove the eyebrow** (unless it carries concrete metadata).
 2. **Cut clutter** — strip extra badges, floating pills, stats strips, and filler paragraphs.
 3. **Change the typeface** — replace generic display fonts with a brand-matched typeface.
 4. **Fix the type scale** — lock to 3–4 distinct sizes with clear contrast and line-height.
-5. **Make imagery full-screen (`100svh` full-bleed poster)** — let strong photography/video span edge-to-edge instead of trapping it inside a rounded card or SaaS split column.
-6. **Spread the layout without subject collision** — anchor wordmark/title, copy, media, and CTA with real Awwwards spatial grammar (e.g., full-bleed poster + colossal bottom wordmark + `#txt-wrapper` editorial statement below the fold) so paragraphs, stacked pills, and buttons **NEVER collide across the subject's face, torso, or focal silhouette**.
-7. **Adopt a real collection navigation pattern** — wire a named navigation system from `Gokulraj-templates/components/navigation/` (`FullScreenNav`, `ExpandingNotchNav`, `MorphingNav`, `TopDrawerNav`, `PageSwitcherNav`, `ExpandingBarNav`, `BottomFloatingNav`, or `SmartHeader`) keeping top chrome simple: logo, essential links, one clear action/menu trigger.
+5. **Give media commanding presence** — let strong photography/video breathe (full-bleed `100svh` poster or intentional editorial framing, never trapped in a generic rounded card box).
+6. **Spread the layout without subject collision (Strict UX)** — anchor wordmark/title, copy, media, and CTA with intentional spatial grammar so paragraphs, stacked pills, and buttons **NEVER collide across the subject's face, torso, or focal silhouette**.
+7. **Strictly adopt real desktop + mobile navigation patterns** — wire real navigation from `Gokulraj-templates/components/navigation/` for desktop (`FullScreenNav`, `ExpandingNotchNav`, `MorphingNav`, `TopDrawerNav`, `PageSwitcherNav`, `ExpandingBarNav`, `BottomFloatingNav`, or `SmartHeader`) and `components/tab-bar/` for mobile (`ShrinkingTabBar`, `FloatingPillTabBar`, `GrowingMenuTabBar`, `SwipeTabs`, `BottomSearchBar`, `PushDrawer`, etc.), keeping top chrome clear and uncluttered.
 8. **Add a short preloader only if it improves perceived quality** — fast (`<=900ms`), never blocks content unnecessarily, skipped under `prefers-reduced-motion`.
 9. **Reveal text with refined easing after loading** — clean mask/translate rise with custom `ease-out` and subtle stagger (`~0.07s`).
 10. **Add a media switch only when useful** — dock the toggle cleanly on a corner rail without piling copy or extra pills onto the image.
-11. **Verify mobile composition separately** — inspect and adjust `375×812` crop, stacking order (unobstructed focal image + clean typography), CTA reachability, and zero horizontal overflow independently from desktop.
+11. **Verify mobile composition separately (Strict UX)** — inspect and adjust `375×812` crop, stacking order (unobstructed focal image + clean typography), thumb-reachable navigation, `>=44px` tap targets, and zero horizontal overflow independently from desktop.
 
 ## 6. Practical UI Animation Rules
 

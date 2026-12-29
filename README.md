@@ -1,13 +1,16 @@
 # Frontend Craft Director
 
-[![Version](https://img.shields.io/badge/version-v1.2.0-111111?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.7.0-111111?style=flat-square)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat-square)](./LICENSE)
 [![Format: Markdown Skill](https://img.shields.io/badge/format-Markdown%20Skill-111111?style=flat-square)](./skill.md)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-111111?style=flat-square)](#project-structure)
 
 **A production-grade frontend engineering and creative direction skill that teaches AI coding agents to build distinctive, cinematic, accessible, responsive, high-performance interfaces without generic AI-generated design patterns.**
 
-Frontend Craft Director gives coding agents an explicit standard for creative direction, product-first UI engineering, photography-led composition, cinematic section transitions (`section-transition-direction`), production-grade 3D art direction (`cinematic-3d-art-direction`), interaction completeness, responsive recomposition, accessibility, performance, and real QA.
+**Core Rule Scope (`Section 1.0`):**
+- **UI / Visual Style is flexible:** Start from existing templates in [`Gokulraj-templates`](https://github.com/gokulrajmisox/Gokulraj-templates); when templates are not enough for the concept, freely use other intentional visual styles (never locked to a single look).
+- **Strict rules apply to UX only:** Visual hierarchy, 15 UX laws, mobile (`375px`) & desktop usability, accessibility, reduced motion, zero CLS, content preservation, HDR real imagery default, and zero technical leakage.
+- **Strictly use real components & motion craft:** Always adopt and theme real implementations from `Gokulraj-templates/components/` for desktop & mobile navigation (`navigation/`, `tab-bar/`), buttons (`buttons/`), cards (`cards/`), page & section transitions (`page-transitions/` + Section 21), and animations/micro-interactions (`microinteractions/`, `cursors/`, `primitives/`, `showcase/`).
 
 ---
 
@@ -23,7 +26,7 @@ Most AI coding agents default to the same recognizable frontend template:
 - Missing keyboard navigation, focus indicators, and reduced-motion support.
 - Claims that work is "done" without verifying routes, controls, or builds.
 
-**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, **component utilization & section-plan motion enforcement (Section 34)**, **AI image editing priority & tool selection (Section 35)**, **named design & motion rules (Section 36)**, **HDR web images by default (Section 37)**, and a strict priority hierarchy when requirements conflict.
+**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering the **3-tier Rule Scope (Section 1.0)**, workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, **strict component utilization & section-plan motion enforcement (Section 34)**, **AI image editing priority & tool selection (Section 35)**, **named design & motion rules (Section 36)**, **HDR web images by default (Section 37)**, and a strict priority hierarchy when requirements conflict.
 
 ---
 
