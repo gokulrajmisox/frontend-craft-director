@@ -5,6 +5,18 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] - 2027-01-01
+
+### Added
+- [`references/realistic-3d-pipeline.md`](./references/realistic-3d-pipeline.md) and **`skill.md` Section 41 (Realistic 3D Rendering, Materials, Lighting, Geometry & Blender-to-Web Pipeline)** (deduplicated and cross-referenced with §§1.0, 22, 30, 33, 37, 39, and 40):
+  - **Realism Floor & Look-Dev Order (§41.0):** Six never-cut low-cost traits (Environment IBL + ACES tone mapping + correct color space + varied roughness + beveled edges + contact grounding), mandatory one-layer-at-a-time build order (*Materials → Sun/shadows → Reflections/atmosphere → Fog + tone grade*), and fake-scene audit order (*environment → roughness variation → edges → grounding → lights → color pipeline → post*).
+  - **Materials (§41.1):** Pure-diffuse albedo (no baked shadows), OpenGL `+Y` normal, AO, displacement-last rule; ban on uniform default roughness on hero/visible objects (`~0.05` polished metal → `~0.80` sanded matte, gloss `= 1 − roughness` inversion warning); binary `0 / 1` metalness switch with doc-verified bright metal F0 reference ranges (Gold, Copper, Iron, Aluminium verified against Google Filament, Adobe PBR Guide, Physically Based, and Lagarde tables rather than copying unverified reel values); subtle imperfection system (heavy grunge banned as default); doc-verified Three.js r152+ color spaces (`SRGBColorSpace` vs `NoColorSpace`), grazing-angle `texture.anisotropy` capped via `getMaxAnisotropy()`, screen-size texture tiers (`2048/1024/512`), KTX2 (`ETC1S` / `UASTC`), and per-asset license verification.
+  - **Lighting & Rendering (§41.2):** Missing-environment diagnostic for black metal; zero-KB `RoomEnvironment` PMREM default (`three/addons/environments/RoomEnvironment.js`) with size-budgeted Hero-tier HDRIs (`HDRLoader`); environment choice as mood state; flat-ambient ban + 3-point lighting contract (low golden-hour key `<45°` as sole default shadow caster, fill ratio as mood dial, rim separation); verified Three.js `WebGLRenderer` color pipeline (`SRGBColorSpace` textures & output, `ACESFilmicToneMapping`, exposure `1`, `OutputPass` requirement for `EffectComposer`); cost-ordered grounding tiers + Baked Lighting static-scene tier; aligned Reduced-tier post/atmosphere cut order with FPS-verified AA & DPR caps.
+  - **Geometry, Scene, Blender-to-Web Pipeline & Diagnosis (§41.3–41.5):** Mandatory edge bevels (`1–2` segments + smooth/weighted normals), real-world metres & applied transforms, contact grounding seam rule, jittered/clustered `InstancedMesh` (identical grid clones banned) + foliage budgets; Cycles baking vs Eevee/glTF shipping truth, baking all procedural nodes into one Principled BSDF, Blender `glTF Material Output` `Occlusion` socket for packed linear ORM (`R=AO / G=Rough / B=Metal`), explicit `Apply Modifiers` export checklist + mandatory GLB re-import side-by-side check, and an 11-row **Symptom → Cause → Fix Diagnosis Checklist**.
+
+### Changed
+- Merged overlapping 3D environment (`RoomEnvironment` zero-KB default), mood-state, texture-tier, and post/atmosphere cut-order cross-references into [`references/scroll-3d-and-worlds.md`](./references/scroll-3d-and-worlds.md) and routed `references/realistic-3d-pipeline.md` in `skill.md` Section 28 Step 6.
+
 ## [1.9.0] - 2027-01-01
 
 ### Added
