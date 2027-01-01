@@ -5,6 +5,19 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2027-01-01
+
+### Added
+- [`references/premium-detail-layer-addendum.md`](./references/premium-detail-layer-addendum.md) and **`skill.md` Section 39 (Premium Detail Layer Addendum & Motion Tiers):**
+  - **Motion Tiers:** UI feedback `<300ms`, spatial/sequenced `<=400ms`, page nav `<=600ms`, capped non-LCP intros skipped on repeat/reduced-motion; content visible by default in initial HTML.
+  - **Section Transitions:** CSS-only `StickyStack` (no `z-index` hacks), scrubbed `ExpandingPanel`, capped `PinnedSwap` (`~100px/step`, unpinned on mobile/reduced-motion), `WordOpacityManifesto`, and `SectionEdge`.
+  - **Page Transitions:** Route selection vocabulary, both-pages-alive choreography, View Transitions API specs (`~250ms`, `match-element` + `view-transition-class`, zero duplicate `view-transition-name` audit rule, `t.ready.catch(()=>{})`), `PixelWaveTransition` (count helper, `steps()`, orientation flip, DOM cleanup), plus mandatory back-direction reversal, scroll restoration, focus management, and non-gating navigation.
+  - **Subtle Parallax, Scroll Animations, Cursors, Media Showcase & Micro-Interactions:** `FLAT vs DEEP` acceptance test, capped `InnerImageParallax` (banning `60vh` default), `ColumnWrapGallery`, `FloatingOverText` legibility budget, `data-speed` (`2:3:5`), strict-UX smoothing ban (`smooth:2`/`normalizeScroll`), `ScrollProgressBar` (`scaleX` + `transform-origin: left`), Library Ladder (Lenis → GSAP+ScrollTrigger → Locomotive), max 1 pinned sequence + mobile fallback, approved cursor whitelist (incl. 34-pt SVG `CometTrailCursor`, capped `CursorDotGrid`, `PressToFlattenHero`) & fairy-dust/rainbow blacklist, non-LCP intro selection menu, scroll-scrubbed `SvgMaskReveal`, `TypeAsMaskHero`, `PixelStepReveal` (`18→15→12→9→clear`), and named micro-interactions + 7 Inbox patterns.
+- [`references/scroll-3d-and-worlds.md`](./references/scroll-3d-and-worlds.md) and **`skill.md` Section 40 (Scroll-Driven 3D & 3D World Websites):**
+  - **Shared 3D Rules:** Cheap-device FPS gate (named test device class & measured FPS; mid/low-end defaults to Reduced tier if needed), 4 mandatory fallback tiers (`Full → Reduced → Guided/Static → Plain HTML`), HTML-first LCP paint, off-screen/hidden-tab pause, reduced-motion static/jump-cut parity, pre-build Asset Budget Table (`<=25%` per non-hero model, size-budgeted in-world skybox vs 2D HDR), per-asset license verification (incl. Tripo avatar option), and explicit When-NOT-to-use-3D gate.
+  - **Scroll-Driven 3D:** Static-object anti-pattern test, Theatre.js vs GSAP vs Spline vs R3F/Three.js decision rule, `ScrollCameraScene` (`ease: "none"`), `StationsScene` (campaign/portfolio microsites only), `VelocityGrid` (`fract()` shader), verified Three.js `MeshPhysicalMaterial` `RefractiveHero` (`transmission` cut first in Reduced tier), and selectable DOM overlay over `aria-hidden` canvas.
+  - **3D World Websites:** Bounded archetypes (`WorldShell`, `IslandPortfolio`, `CitySitemap`, `MuseumHall`, `LandscapeDiorama`), POI navigation primary + persistent 2D chrome + guided default, HTML-inside-shell zero unique canvas content, `ENTER WORLD` gate w/ loader, avatar-as-host, discrete moods (`noon | dusk | midnight`), 10-layer droppable rendering stack, budgeted opt-in ambient audio, and mobile touch/guided-tour rules.
+
 ## [1.8.0] - 2027-01-01
 
 ### Added
