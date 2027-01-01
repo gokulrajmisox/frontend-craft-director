@@ -3,7 +3,7 @@
 **Canonical skill:** [`skill.md`](../skill.md) (Section 40)
 **Companion implementations:** [`Gokulraj-templates`](https://github.com/gokulrajmisox/Gokulraj-templates) (`components/scroll-3d/`, `templates/3d-experiences/worlds/`)
 
-> **Deduplication Contract:** Extends — never duplicates — [`3d-web-experience-director.md`](./3d-web-experience-director.md) (§30), [`cinematic-3d-art-direction.md`](./cinematic-3d-art-direction.md) (§22), [`s-tier-library-stack.md`](./s-tier-library-stack.md) (§33), [`premium-detail-layer-addendum.md`](./premium-detail-layer-addendum.md) (§39), and Rule #0D (zero technical leakage). **2D HDR-by-default (§37) applies to 2D imagery only — in-world 3D skyboxes/IBLs are strictly size-budgeted.**
+> **Deduplication Contract:** Extends — never duplicates — [`3d-web-experience-director.md`](./3d-web-experience-director.md) (§30), [`cinematic-3d-art-direction.md`](./cinematic-3d-art-direction.md) (§22), [`s-tier-library-stack.md`](./s-tier-library-stack.md) (§33), [`premium-detail-layer-addendum.md`](./premium-detail-layer-addendum.md) (§39), [`realistic-3d-pipeline.md`](./realistic-3d-pipeline.md) (§41: Realism Floor, PBR materials, 3-point lighting, grounding tiers, Blender-to-Web glTF pipeline, and symptom diagnosis), and Rule #0D (zero technical leakage). **2D HDR-by-default (§37) applies to 2D imagery only — in-world 3D skyboxes/IBLs are strictly size-budgeted.**
 
 ---
 
@@ -19,7 +19,7 @@
 | Tier | Name | What Renders | Activation Trigger |
 |---|---|---|---|
 | **Tier 1** | **Full Scene / World** | Full shaders, post-processing, lighting, instancing, `DPR <= 2` | Capable desktop / high-tier GPU + motion allowed |
-| **Tier 2** | **Reduced Scene** | Cut post stack **first** (bloom, god rays, GTAO, transmission) → lower instancing density → lower DPR (`<= 1.25`) → fixed mood | Mid/low-end phone, low `hardwareConcurrency <= 4`, or measured FPS drop |
+| **Tier 2** | **Reduced Scene** | Cut post stack **first** (see §41.2.5 cut order & §40.2 10-layer stack) → lower instancing density → lower DPR (`<= 1.25`) → fixed mood | Mid/low-end phone, low `hardwareConcurrency <= 4`, or measured FPS drop |
 | **Tier 3** | **Guided / Static** | Poster frame or pre-authored jump-cut camera stops (no free orbit/walk, no velocity distortion) | `prefers-reduced-motion: reduce`, battery saver, or touch-constrained viewport |
 | **Tier 4** | **Plain HTML** | Complete semantic HTML/CSS page with all copy, POIs, links, and poster imagery visible | WebGL unavailable / context lost / JS disabled |
 
@@ -37,13 +37,13 @@ Before writing scene code, declare a line-item KB budget for every model, textur
 | Asset Role | Example Cap | Rules |
 |---|---|---|
 | Hero model (GLB/procedural) | `<= 600 KB` | Only asset allowed above `25%` of total 3D budget |
-| Supporting prop / world asset | `<= 25%` of total budget each | **Clone / `InstancedMesh`** instead of loading unique duplicates |
-| Surface detail | Normal/roughness/ORM maps (`<= 150 KB` KTX2/WebP) | Use procedural shaders & maps instead of dense geometry where possible |
-| In-world skybox / IBL | `<= 250 KB` small equirect / PMREM | **Size-budgeted** (do NOT drop raw 8 MB 2D HDR photos into a 3D world) |
+| Supporting prop / world asset | `<= 25%` of total budget each | **Clone / `InstancedMesh`** with per-instance jitter (§41.3) instead of loading unique duplicates |
+| Surface detail | Normal/roughness/ORM maps (`<= 150 KB` KTX2/WebP) | Resolution tiered by screen size/POI distance (`2048/1024/512`); KTX2 preferred (§41.1.5) |
+| In-world skybox / IBL | `0 KB` (`RoomEnvironment`) or `<= 250 KB` HDRI (Hero tier only) | Default to zero-KB `RoomEnvironment` PMREM; Hero HDRIs strictly **size-budgeted** (§41.2.1 — never drop raw multi-MB 2D HDR photos into 3D) |
 | Ambient audio (optional) | `<= 200 KB` OGG/MP3 | **Off by default**, explicit user toggle |
 
 ### 0.5 Asset Sourcing & Licensing
-- Poly Haven, Sketchfab, and free model libraries are **starting points only** — verify and log the **individual asset license** before shipping; never trust a reel's casual "free/CC0" claim.
+- Poly Haven, ambientCG, Sketchfab, and free model/texture libraries are **starting points only** — verify and log the **individual asset license** before shipping; never trust a reel's casual "free/CC0" claim.
 - Photo-to-avatar generation pipelines (e.g., Tripo) are permitted **under the exact same KB budget, visual QC, and licensing checks**.
 
 ### 0.6 When NOT to Use 3D (Strict Scope)
@@ -88,17 +88,17 @@ Before writing scene code, declare a line-item KB budget for every model, textur
 - **HTML-Inside-Shell Architecture:** Real HTML content lives inside/over the world; every POI has a DOM equivalent with a real URL (`#poi-...`) and a keyboard-focusable POI list mirroring the world. The WebGL canvas holds **zero unique content** (100% SEO and screen-reader parity).
 - **`ENTER WORLD` Gate:** Landing headline, description, and poster paint immediately for fast LCP; the 3D world loads behind an explicit **Enter World** button or scroll trigger with a designed loading state from `components/loaders/`, never blocking first paint.
 - **Avatar-as-Host Pattern:** A greeter/look-at/wave host beats an avatar-as-player controller for most web worlds; a lightweight dotted/stylized host is a great budget option; every hover reaction has a tap equivalent on mobile.
-- **Discrete Mood States:** Use explicit one-key mood cycles (**Noon / Dusk / Midnight**, enabling emissive windows/lanterns + restrained bloom at night) rather than continuous real-time sun/day-night simulation.
-- **Named Droppable 10-Layer Rendering Stack (Drop From Top Down for Reduced Tier):**
-  1. God rays *(drop 1st)*
-  2. Emissive + bloom
-  3. Height fog
+- **Discrete Mood States:** Use explicit one-key mood cycles (**Noon / Dusk / Midnight**, enabling emissive windows/lanterns + restrained bloom at night) rather than continuous real-time sun/day-night simulation. **Environment IBL choice IS the mood state** (`§41.2.1`, paired with the 3-point fill-to-key ratio dial).
+- **Named Droppable 10-Layer Rendering Stack (Drop From Top Down for Reduced Tier — reconciled with `§41.2.5`'s detailed post/atmosphere cut order, keeping the §41.0 Realism Floor longest):**
+  1. God rays *(drop 1st, after DOF/motion-blur/CA/grain/vignette)*
+  2. Emissive + bloom *(half-res before full cut)*
+  3. Height fog *(stand-in after volumetric fog cut)*
   4. Soft particles
-  5. Flow-map water
-  6. GTAO
-  7. PCSS soft shadows
-  8. Instanced foliage with wind
-  9. Displacement + triplanar terrain
-  10. IBL + ACESFilmic tone mapping *(keep longest)*
+  5. Flow-map water / planar & SSR reflections *(env IBL reflection fallback)*
+  6. GTAO / SSAO *(baked AO / contact-shadow fallback)*
+  7. PCSS soft shadows *(step down shadow samples/map size)*
+  8. Instanced foliage with wind *(per-instance jitter & mobile instance caps per `§41.3`)*
+  9. Displacement + triplanar terrain *(drop displacement to normal map)*
+  10. IBL + ACESFilmic tone mapping *(keep longest — Realism Floor `§41.0`)*
 - **Ambient Audio:** Explicit KB budget line, **off by default**, single accessible toggle button.
 - **Mobile World Rules:** Touch orbit + tap POI only; **zero** hover-dependent discovery; avatar walking requires tap-to-move or an on-device proven joystick — otherwise default automatically to the **Guided Tour** tier.
