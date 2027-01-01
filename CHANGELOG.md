@@ -5,6 +5,22 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2027-01-01
+
+### Added
+- [`references/commerce-craft-and-psychology.md`](./references/commerce-craft-and-psychology.md) and **`skill.md` Section 38** (deduplicated against §§1.0, 21, 32, 34, 36, 37 and Rule #0D):
+  - **Strict-UX Commerce & Account Rules + 10-Point UX Dictionary Checklist** (one primary CTA + `"More"`, human date/time status, 4-stage visual progress tracker, product photos/names over order IDs, whole-row tap targets, urgency-only color, OG preview, gaze cueing, HiDPI 2x/3x, CTA reassurance microcopy, optical icon centering, visible affordance, front-loaded toast copy, BlurHash/LQIP, zero-CLS aspect-ratio, semantic color tokens).
+  - **Premium Product-Page Subtraction Audit** (8 perceived-value decisions + mandatory remove-one-at-a-time craft audit).
+  - **MorphNav Specification** (merged frosted-glass bar-and-panel surface, `blur(18px)`, `32px` radius, `60px` padding, `44px` links, two-phase width→height morph curves, `0.06s` stagger, sibling fade, focus trap + Escape + instant reduced-motion fallback).
+  - **7 Intentional Footer Patterns** (hidden-dashboard, illustrated SVG scene, cursor-reactive particle logo, lift-up wordmark reveal, zoom-out photo reveal, WebGL cursor-light w/ DPR cap & mobile/reduced-motion static fallback, self-opening menu w/ zero focus trap).
+  - **Transition, Button Feedback & Object-Metaphor Specimen Catalogs** (9 named transitions, grouped button feedback taxonomy + state-confirmation labels, 7 showcase-only object-metaphor toggles).
+  - **Product-Variant Hero Archetypes** (5 real-data variant-cycler archetypes, explicitly preserving Section 1.0's ban on the default 3-image rotating switcher).
+  - **20 Anti-Slop Tells Audit** (any tell requires documented brand decision; 3+ undocumented tells = redesign section; zero invented stats).
+  - **7 Premium Detail Layers** (section flow, View Transitions API links, safe depth parallax, choreographed entrances, fine-pointer cursor reactions, media entrance reveals, universal micro-interactions).
+  - **Performance Engineering Rules** (N+1 elimination, search/filter/sort DB indexes, config caching w/ explicit invalidation, below-fold lazy media w/ reserved aspect-ratio, optimistic UI w/ visible rollback, honest before/after measurement).
+  - **16 Code-Drawn Waiting/Loader Specimens & Waiting UX Rules** (zero GIFs, `<300ms` flash delay, `aria-busy` + polite live region, static reduced-motion fallback).
+  - **17 Craft-Detail Polish Checks** and **20 Product-Psychology Patterns with Mandatory Ethical Guardrails** (real scarcity/reviews only, opt-in reminders, never punish paying users, symmetric cancel/exit, Transparency Gate).
+
 ## [1.7.1] - 2026-12-29
 
 ### Changed
