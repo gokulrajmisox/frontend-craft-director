@@ -2134,7 +2134,7 @@ Governs image preparation, background removal, compositing, and hero art directi
 
 ## 44. Typography System, Micro-Typography & Kinetic Type Guardrails
 
-**Authoritative reference:** [`references/typography-system-rules.md`](./references/typography-system-rules.md) (extends [`references/typography-direction.md`](./typography-direction.md))
+**Authoritative reference:** [`references/typography-system-rules.md`](./references/typography-system-rules.md) (extends [`references/typography-direction.md`](./references/typography-direction.md))
 **Companion implementations:** `Gokulraj-templates` (`components/typography/`, `previews/typography.html`)
 
 - **Single-Typeface Default & Oversized Display (§44.1):** Treat a single strong typeface (with real weight/optical range) as the premium default — build hierarchy through size, weight, optical size, tracking, and 3-level contrast before adding a second family. Limit oversized edge-to-edge display lockups to **1 per viewport** (`clamp()`, leading `1.0–1.1`, `overflow-x: clip`).
