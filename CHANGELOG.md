@@ -5,6 +5,18 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.14.0] - 2027-01-02
+
+### Added
+- [`references/search-bars-rules.md`](./references/search-bars-rules.md) and **`skill.md` Section 45 (Search Bars, Command Palettes & WAI-ARIA Combobox Rules)** (deduplicated with `SearchUnroll`, `ForgivingSearch`, `BottomSearchBar`, `AdaptiveTabBar`, and `§39.0` Motion Tiers):
+  - **Context-Driven Pattern Matrix:** Pill field default (primary search), Expanding icon-to-field (`click/tap/focus` trigger ONLY — never hover-only, `<= 300ms`, zero layout jump), Command Palette (`⌘K`/`Ctrl+K` accelerator on apps/docs/dashboards, never sole search on commerce/marketing), Name Pill mobile bottom tab search, and Autocomplete for large corpora.
+  - **Command Palette Anatomy & Fuzzy Honesty:** Native `<dialog>`/focus trap, pinned auto-focused input, grouped results, recents first, per-row shortcuts, `ESC` chip, platform-correct `⌘K`/`Ctrl+K` trigger hint, and mandatory scored fuzzy matching whenever labelled "fuzzy".
+  - **Empty-Query Order, States & Rotating Placeholders:** Recents (persisted, removable) → Trending (real data only) → Shortcut hints; title + subtitle + match highlighting + searching status line; full 6-state matrix with zero auto-return timers; concrete rotating placeholders pausing on focus/hover, stopping after first interaction, disabled under reduced motion, always paired with a real `<label>`.
+  - **Doc-Verified WAI-ARIA 1.2 Combobox Contract & Known Gaps:** Full `role="combobox"` / `aria-activedescendant` / `role="listbox"` / `role="option"` keyboard spec, polite live-region count, labelled `>= 44px` clear button preserving input focus, `max(16px, 1rem)` + `inputmode="search"`, plus explicit disclosure of voice/image entry, faceted search, and no-results recovery as unverified gaps.
+
+### Changed
+- Routed `references/search-bars-rules.md` (Section 45) in `skill.md` Section 28 Step 5 and updated `README.md` to `v1.14.0`.
+
 ## [1.13.0] - 2027-01-02
 
 ### Added
