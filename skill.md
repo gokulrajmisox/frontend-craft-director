@@ -1783,9 +1783,9 @@ steps in order and load only the references relevant to the task:
     `references/color-art-direction.md`).
 4.  **Design a strong hero composition & select the right image tool**
     (`references/hero-composition.md`, Section 16.1, Section 24.1, **Section 35**).
-5.  **Discover/integrate real components & write the section transition plan**
+5.  **Discover/integrate real components, mobile navigation & section transition plans**
     (`components/catalog.json`, `references/interaction-patterns.md`, Section 17,
-    `references/section-transition-direction.md`, **Section 34**).
+    `references/section-transition-direction.md`, `references/mobile-navigation-and-fixes.md`, **Section 34**, **Section 42**).
 6.  **Use cursor effects or 3D only where they improve the experience**
     (`references/cursor-effects.md`,
     `references/cinematic-3d-art-direction.md`,
@@ -1794,8 +1794,8 @@ steps in order and load only the references relevant to the task:
     `references/realistic-3d-pipeline.md`).
 7.  **Implement accessible, interruptible, responsive motion**
     (`references/motion-engineering.md`, Sections 7–10).
-8.  **Run evidence-based verification across interactions, scroll reversal, viewports & fallbacks**
-    (Sections 14, 18, 19, **Section 34.4**, `prompts/interaction-audit.md`, and validated scenarios in `examples/`).
+8.  **Run evidence-based verification across interactions, scroll reversal, viewports, mobile fixes & fallbacks**
+    (Sections 14, 18, 19, **Section 34.4**, **Section 42**, `prompts/interaction-audit.md`, and validated scenarios in `examples/`).
 
 ---
 
@@ -2100,3 +2100,19 @@ Governs image preparation, background removal, compositing, and hero art directi
 - **Lighting & Rendering (§41.2):** Black/dark metal = missing environment, not missing light. Default zero-KB `RoomEnvironment` PMREM for standard/cheap tiers; size-budgeted HDRI (`HDRLoader`) Hero tier only; **environment choice IS the mood state** (§40.2). Kill flat ambient; enforce **3-point contract** (low golden-hour key `<45°` = only shadow caster by default; opposite fill ratio = mood dial; rim = separation). Verified Three.js color pipeline (`SRGBColorSpace` textures + `ACESFilmicToneMapping`, exposure `1` tuned per scene + `SRGBColorSpace` output + `OutputPass` when using `EffectComposer`). **Grounding tiers in cost order:** baked AO/vertex colors → contact-shadow decal → ground shadow catcher → dynamic PCSS/SSAO (shadowless `RectAreaLight` must pair with contact/baked grounding; baked lighting is a named static-scene tier). Aligned Reduced-tier cut order (`DOF/motion-blur/CA/grain/vignette → volumetric/god rays → planar/SSR → GTAO/SSAO → bloom → shadow samples/map size → displacement → DPR cap`), with AA + DPR caps verified by §40.0.1's cheap-device FPS gate.
 - **Geometry & Scene (§41.3):** Bevel every visible edge (`1–2` segments + smooth/weighted normals; razor-sharp edges banned on hero/close meshes); real-world metres + applied transforms + relative scale audit; non-overlapping UVs; distant LODs w/ baked normals; flush contact grounding with darkest seam + crevice AO; `InstancedMesh` with mandatory per-instance rotation/scale/color jitter + clustered placement (identical grid clones banned); tier-budgeted foliage cards + vertex wind sway + mobile instance caps.
 - **Blender-to-Web Pipeline & Diagnosis (§41.4–41.5):** Cycles for baking/hero preview; **Eevee / neutral glTF viewer is shipping truth**. Bake every procedural node (Noise, Voronoi, Ramps, AO/Bevel/Pointiness) into PBR textures and rebuild as **one Principled BSDF**; export AO via Blender's `glTF Material Output` `Occlusion` socket (packed linear ORM: `R=AO / G=Rough / B=Metal`). Export checklist: **Apply Modifiers** (off by default in Blender glTF!), apply transforms (`+Y Up`), convert curves/text/particles & realize Geometry Nodes, rebuild World/lights in Three.js, compress with Draco/`gltfpack` + KTX2, and **re-import the GLB for side-by-side comparison** before integrating. Use the **11-row Symptom → Cause → Fix Diagnosis Checklist (§41.5)** whenever a scene looks off.
+
+---
+
+## 42. Mobile Navigation Architecture & Mobile-Fix Checklist
+
+**Authoritative reference:** [`references/mobile-navigation-and-fixes.md`](./references/mobile-navigation-and-fixes.md)
+**Companion implementations:** `Gokulraj-templates` (`components/mobile-nav/`, `components/tab-bar/`, `components/navigation/`)
+
+- **Mobile Navigation Decision Rules (§42.1):** Choose by destination count and frequency, never fashion: **3–5 daily destinations = bottom tab bar** (`>5` tabs is clutter → overflow to `"More"` tab or secondary drawer; **hidden primary nav is banned**). **Drawer / hamburger menu = secondary/rare items ONLY** (settings, help, account, sign-out). Full-screen overlay menu only for portfolio/brand/marketing with few destinations; floating pill nav = marketing/premium tab bar; segmented control / top tabs switch views within one section (+ search for large sets); **breadcrumbs strictly at depth `>2`** (flat 2-level breadcrumbs banned); single screen + clear back for one main task; stack navigation for drill-in flows; hub & spoke grid for fintech-style launchpads; bottom sheet for contextual same-screen actions; command search as an additive layer never replacing primary nav.
+- **Gestures, Center Action & Adaptive `<300ms` Morphs (§42.1.2–42.1.4):** Swipe-between-tabs, swipe-back, hold-for-shortcuts, and sheet drag are accelerators ONLY — never the sole route. Inline Create as a normal tab (icon + label) if it is a destination; FAB/speed-dial ONLY for a sheet-opening action, never obscuring neighboring tabs. Named adaptive tab-bar patterns (morph-to-search, plus-opens-action-sheet, docked now-playing bar, shrink-on-scroll, bar-grows-into-menu, overflow `"More"`, bottom-anchored search) MUST complete **under `300ms`** — `MorphNav`'s legacy `~1.42s` open (§38.3) is a **known timing violation to fix, NOT a pattern to copy**.
+- **Orientation Trio, Tab Craft & Verified Dimensions (§42.1.5–42.1.6):** Active tab always marked (filled/brand tint; *"nothing marked"* fails); slide between peer tabs (`<300ms`, instant under reduced motion); keep tab bar still in app/commerce contexts (marketing may shrink on scroll without removing mid-task or losing active state). Icon (`20–24px` consistent outline set; profile may use avatar + dot) + **Title Case** label (`11px–12px`, never ALL CAPS), equal grid spacing, bottom thumb-zone placement (**top-only primary actions banned on mobile**), `56px–64px` web content band (`49pt` iOS HIG / `80dp` M3) + `env(safe-area-inset-bottom, 0px)` with `viewport-fit=cover`, and `>= 44×44px` floor (`>= 48×48px` under `@media (pointer: coarse)`).
+- **Mobile Fix Checklist (§42.2 — Symptom → Cause → Fix):**
+  - **P0 (zero tolerance):** Sideways scroll (`width: 100%`, `border-box`, `max-width: 100%`, `min-width: 0`, break long strings, red-outline debug pass, never mask bugs or break sticky with `overflow-x: hidden`); hero cut-off (`min-height: 100svh` default for stability vs `100dvh` only for live-tracking app shells/modals); hover-unreachable actions (gate behind `@media (hover: hover) and (pointer: fine)`, never hide primary action); iOS input zoom (`font-size: max(16px, 1rem)` + `inputmode`, banning `user-scalable=no`/`maximum-scale=1`); modal scroll chaining (`overscroll-behavior: contain` + scroll lock); fixed bar/notch clearance (`env(safe-area-inset-bottom)`); `375px` tables→cards `<640px` + contained `<pre>` scroll.
+  - **P1:** Separate icon size vs `>= 44–48px` hit targets under `@media (pointer: coarse)`; thumb-zone primary CTA + one-thumb test; single slim sticky bar budget + MDN-verified `scroll-margin-top: calc(var(--header-h) + 16px)`; ban full-screen landing popups before content; KPI `nowrap` + capped `clamp()`; `rem`/`clamp()` scaling (root `vw` font-size banned); mandatory viewport meta + real-device QA.
+  - **P2 (doc-verified platform gaps):** `interactive-widget=resizes-content` + `window.visualViewport` `--keyboard-inset` iOS fallback; `touch-action: manipulation` + explicit `:active` when clearing tap highlight; cheap-Android mobile JS (`<= 170 KB`) & CWV (`LCP<=2.5s`, `INP<=200ms`, `CLS<=0.1`); explicit image dimensions/`srcset`/CLS; subsetted `WOFF2` + `font-display: optional`/`swap` w/ metric overrides; outdoor contrast headroom (`>= 7:1` target on primary actions); `autoplay muted loop playsinline` + `poster` + reduced-motion/Save-Data pause; `scrollbar-gutter: stable` (or `--scrollbar-w` compensation) for modal scroll-lock jump.
+

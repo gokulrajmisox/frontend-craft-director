@@ -67,6 +67,7 @@ Distinct from `MorphingNav` (which morphs a dropdown panel across multiple navba
   1. **Phase 1 (Width):** expands first using `cubic-bezier(0.2, 0, 0, 1)` over `0.65s`.
   2. **Phase 2 (Height):** expands second using `cubic-bezier(0.3, 0.65, 0.05, 1)` over `0.65s`, delayed `0.12s`.
 - **Link choreography:** Links stagger in with `cubic-bezier(0.19, 1, 0.22, 1)` spaced `0.06s` apart. Hovering (or focusing) one link subtly fades sibling links (`opacity: 0.34`) on fine pointers (`@media (hover: hover) and (pointer: fine)`).
+- **Timing violation notice (aligned with §42.1.4 & §39.0):** The legacy two-phase total (`0.65s + 0.12s + 0.65s ≈ 1.42s`) exceeds the `<300ms` interactive UI motion ceiling — treat that duration as a **known violation to fix (`<= 280ms` total in mobile and everyday UI contexts), NOT a timing pattern to copy** onto mobile tab bars, sheets, or drawers.
 - **Accessibility & reduced motion:** Full keyboard navigation, focus trap inside open panel, `Escape` closes and returns focus to trigger, `aria-expanded` / `aria-controls`, and under `@media (prefers-reduced-motion: reduce)` opens **instantly** with zero width/height morph or stagger delay.
 
 Companion component: `Gokulraj-templates/components/navigation/MorphNav.tsx`.
