@@ -5,6 +5,20 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.0] - 2027-01-02
+
+### Added
+- [`references/mobile-navigation-and-fixes.md`](./references/mobile-navigation-and-fixes.md) and **`skill.md` Section 42 (Mobile Navigation Architecture & Mobile-Fix Checklist)** (deduplicated and cross-referenced against §§1.0, 32, 34, 36, 37, 38, 39, and 40):
+  - **Mobile Navigation Decision Rules (§42.1):** Destination-count & frequency matrix (`3–5` daily destinations = bottom tab bar; `>5` overflows to `"More"` or secondary drawer; hidden primary nav banned; drawer/hamburger strictly for secondary/rare items; full-screen overlay for portfolio/brand/marketing only; floating pill nav for marketing/premium tab bars; segmented control / top tabs + search; breadcrumbs strictly depth `>2`; single screen + back; stack nav; hub & spoke grid; bottom sheet; command search as additive layer only), gestures strictly as accelerators, center action inline-tab vs FAB clearance rule, 7 named adaptive tab-bar behaviors enforcing `<300ms` transitions (flagging `MorphNav`'s legacy `~1.42s` open as a known timing violation to fix, not copy), Orientation Trio (marked active state, `<300ms` slide transitions, still bar in app/commerce & shrink-safe active state in marketing), tab craft (Title Case `11–12px` labels, consistent outline icon set, equal grid, thumb-zone primary placement), and Apple HIG / Material Design 3 doc-verified bar heights (`49pt` / `80dp` / `56–64px` web + `env(safe-area-inset-bottom)` with `viewport-fit=cover`) and touch target sizing (`>=44px` floor / `>=48px` under `@media (pointer: coarse)`).
+  - **Mobile Fix Checklist (§42.2 — Symptom → Cause → Fix):**
+    - **P0 (7 blocking defects):** Sideways scroll + red-outline debug pass + sticky-safe `overflow-x: clip`, `100svh` vs `100dvh` stability tradeoff (MDN-verified), `@media (hover: hover) and (pointer: fine)` primary action reachability, iOS form zoom (`max(16px, 1rem)` + `inputmode`, banning `user-scalable=no`/`maximum-scale=1`), modal scroll chaining (`overscroll-behavior: contain`), safe-area fixed bar clearance, and `375px` table→card collapse `<640px` + contained `<pre>` scroll.
+    - **P1 (7 high-friction UX defects):** Coarse-pointer separated icon vs hit targets, thumb-zone CTA placement + one-thumb reach test, single slim sticky header budget + MDN-verified `scroll-margin-top: calc(var(--header-h) + 16px)`, landing popup ban before content, KPI `nowrap` + capped `clamp()`, `rem`/`clamp()` scaling (root `vw` font-size banned), and mandatory viewport meta + real-device QA.
+    - **P2 (8 doc-verified web-platform gaps):** Virtual keyboard (`interactive-widget=resizes-content` + `window.visualViewport` `--keyboard-inset` iOS fallback), `touch-action: manipulation` + explicit `:active` when clearing tap highlight, cheap-Android JS (`<=170 KB`) & CWV budgets, explicit image dimensions/`srcset`/CLS, subsetted `WOFF2` + `font-display: optional`/`swap` with metric overrides, outdoor contrast headroom, `autoplay muted loop playsinline` + `poster` + Save-Data/reduced-motion video policy, and `scrollbar-gutter: stable` modal jump compensation.
+
+### Changed
+- Merged explicit `<300ms` timing-violation correction into [`references/commerce-craft-and-psychology.md`](./references/commerce-craft-and-psychology.md) §3 (`MorphNav`) to align with §39.0 and §42.1.4.
+- Routed `references/mobile-navigation-and-fixes.md` in `skill.md` Section 28 (Steps 5 & 8) and updated `README.md` to `v1.11.0`.
+
 ## [1.10.0] - 2027-01-01
 
 ### Added
