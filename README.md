@@ -1,6 +1,6 @@
 # Frontend Craft Director
 
-[![Version](https://img.shields.io/badge/version-v1.11.0-111111?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.12.0-111111?style=flat-square)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111?style=flat-square)](./LICENSE)
 [![Format: Markdown Skill](https://img.shields.io/badge/format-Markdown%20Skill-111111?style=flat-square)](./skill.md)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-111111?style=flat-square)](#project-structure)
@@ -9,8 +9,8 @@
 
 **Core Rule Scope (`Section 1.0`):**
 - **UI / Visual Style is flexible (Zero Hero Repetition):** Query and adopt genuinely fitting templates from all **275+ templates** in [`Gokulraj-templates`](https://github.com/gokulrajmisox/Gokulraj-templates) first (never recycle one 3-image switcher poster hero across every site); when templates are not enough for the concept, freely use other intentional visual styles.
-- **Strict rules apply to UX only:** Visual hierarchy, 15 UX laws, mobile (`375px`) & desktop usability, mobile navigation & mobile-fix engineering (`Section 42`), accessibility, reduced motion, zero CLS, content preservation, HDR real imagery default, and zero technical leakage.
-- **Strictly use real components & motion craft:** Always adopt and theme real implementations from `Gokulraj-templates/components/` for desktop & mobile navigation (`navigation/`, `tab-bar/`, `mobile-nav/`), footers (`footers/`), loaders (`loaders/`), buttons (`buttons/`), cards (`cards/`), page & section transitions (`page-transitions/`, `detail-layer/` + Sections 21 & 39), scroll-driven 3D, bounded 3D worlds & realistic 3D pipeline (`scroll-3d/`, `templates/3d-experiences/worlds/` + Sections 40 & 41), specimens (`specimens/`), performance & optimistic UI (`performance/`), ethical product psychology (`psychology/`), and animations/micro-interactions (`microinteractions/`, `cursors/`, `primitives/`, `showcase/`).
+- **Strict rules apply to UX only:** Visual hierarchy, 15 UX laws, mobile (`375px`) & desktop usability, mobile navigation & mobile-fix engineering (`Section 42`), hero archetype job fit & conversion copy clarity (`Section 43`), accessibility, reduced motion, zero CLS, content preservation, HDR real imagery default, and zero technical leakage.
+- **Strictly use real components & motion craft:** Always adopt and theme real implementations from `Gokulraj-templates/components/` for desktop & mobile navigation (`navigation/`, `tab-bar/`, `mobile-nav/`), hero archetypes (`heroes/`), footers (`footers/`), loaders (`loaders/`), buttons (`buttons/`), cards (`cards/`), page & section transitions (`page-transitions/`, `detail-layer/` + Sections 21 & 39), scroll-driven 3D, bounded 3D worlds & realistic 3D pipeline (`scroll-3d/`, `templates/3d-experiences/worlds/` + Sections 40 & 41), specimens (`specimens/`), performance & optimistic UI (`performance/`), ethical product psychology (`psychology/`), and animations/micro-interactions (`microinteractions/`, `cursors/`, `primitives/`, `showcase/`).
 
 ---
 
@@ -26,7 +26,7 @@ Most AI coding agents default to the same recognizable frontend template:
 - Missing keyboard navigation, focus indicators, and reduced-motion support.
 - Claims that work is "done" without verifying routes, controls, or builds.
 
-**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering the **3-tier Rule Scope (Section 1.0)**, workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, **strict component utilization & section-plan motion enforcement (Section 34)**, **AI image editing priority & tool selection (Section 35)**, **named design & motion rules (Section 36)**, **HDR web images by default (Section 37)**, **commerce UX, MorphNav, 7 footers, specimens, variant heroes, 20 anti-slop tells, 7 detail layers, performance rules, 16 loaders, 17 craft details & 20 ethical psychology patterns (Section 38)**, **Premium Detail Layer Addendum & Motion Tiers (Section 39)**, **Scroll-Driven 3D & 3D World Websites (Section 40)**, **Realistic 3D Rendering, Materials, Lighting, Geometry & Blender-to-Web Pipeline (Section 41)**, **Mobile Navigation Architecture & Mobile-Fix Checklist (Section 42)**, and a strict priority hierarchy when requirements conflict.
+**Frontend Craft Director** replaces vague prompting ("make it look premium") with concrete engineering and art-direction rules. It keeps a single self-contained canonical skill file ([`skill.md`](./skill.md)) paired with deep modular implementation guides in [`references/`](./references/) covering the **3-tier Rule Scope (Section 1.0)**, workflow, visual thesis, design tokens, 20 interaction contracts, 7 cinematic section transitions, 9 production 3D quality disciplines, a 7-step pre-implementation agent decision protocol, responsive behavior, website-wide hygiene, **strict component utilization & section-plan motion enforcement (Section 34)**, **AI image editing priority & tool selection (Section 35)**, **named design & motion rules (Section 36)**, **HDR web images by default (Section 37)**, **commerce UX, MorphNav, 7 footers, specimens, variant heroes, 20 anti-slop tells, 7 detail layers, performance rules, 16 loaders, 17 craft details & 20 ethical psychology patterns (Section 38)**, **Premium Detail Layer Addendum & Motion Tiers (Section 39)**, **Scroll-Driven 3D & 3D World Websites (Section 40)**, **Realistic 3D Rendering, Materials, Lighting, Geometry & Blender-to-Web Pipeline (Section 41)**, **Mobile Navigation Architecture & Mobile-Fix Checklist (Section 42)**, **Hero Pages Architecture, Archetype Taxonomy & Conversion Copy Stack (Section 43)**, and a strict priority hierarchy when requirements conflict.
 
 ---
 
@@ -184,7 +184,8 @@ frontend-craft-director/
 │   ├── 3d-web-experience-director.md         # Scroll storytelling, camera splines, Reddit research & quality tiers
 │   ├── selective-asset-adoption.md           # Zero-bloat supermarket model, on-demand GLBs & dependency isolation
 │   ├── named-design-motion-rules.md          # Section 36: named hierarchy, Hero Unslop, 21 motion rules & 10 micro-interactions
-│   └── mobile-navigation-and-fixes.md        # Section 42: mobile navigation decision rules & P0/P1/P2 mobile-fix checklist
+│   ├── mobile-navigation-and-fixes.md        # Section 42: mobile navigation decision rules & P0/P1/P2 mobile-fix checklist
+│   └── hero-pages-rules.md                   # Section 43: 18 hero archetypes, copy stack, objection bullets & LCP/sizing rules
 ├── examples/                                 # Working implementations, scenario briefs & blueprints
 │   ├── kinetic-typography/                   # Working kinetic typography React/TS/CSS module
 │   ├── hero-character-overlap/               # Working 3-layer character-overlap hero module

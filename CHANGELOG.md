@@ -5,6 +5,17 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2027-01-02
+
+### Added
+- [`references/hero-pages-rules.md`](./references/hero-pages-rules.md) and **`skill.md` Section 43 (Hero Pages Architecture, Archetype Taxonomy & Conversion Copy Stack)** (deduplicated and cross-referenced against §§1.0, 35, 36, 37, 38.6, 38.7, 39.0, 40–41, 42.2, and `references/hero-composition.md`):
+  - **18-Archetype Job Taxonomy:** `Centered Minimal`, `Classic Split` (never unexamined default), `Split-Interleaved`, `Full-Bleed Magazine Cover`, `Cinematic Product`, `Gallery Row / Wall`, `Orbit Hero`, `Bento Hero`, `Grid Commerce`, `Interface Product`, `Masthead / Wordmark`, `Typography-Led`, `Type + 3D`, `Cursor / Interactive`, `Scroll Cinematic Zoom`, `Inline-Media Headline`, `Form-Led Lead Hero`, and `Commerce Product Hero`.
+  - **Conversion Copy Stack & Proof Rules:** Above-the-fold 3-question test (*What / Who / Why*), outcome/pain headline + qualifying subhead (never repeating headline smaller), concrete CTA copy (banning generic *"Learn more / Get started"* tells), hero media as proof (`§37` HDR default), **exactly 3 objection bullets** ordered most-common first on conversion/form-led heroes, lead-quality-matched form fields, max one restrained proof line near CTA + full proof below fold, and zero invented stats/reviews.
+  - **Layout Intent Split & Verified Sizing/Performance:** Brand/portfolio spread vs SaaS/lead/commerce clustered stack; single LCP hero asset (`fetchpriority="high"`) with deferred secondary orbit/gallery/bento media; first-frame HTML legibility + reduced-motion static fallback; explicit derivation from `typography-direction.md` `clamp()` scale and `min-height: 100svh` (flagging that reference reels provide no sizing specs).
+
+### Changed
+- Cross-referenced `references/hero-pages-rules.md` in [`references/hero-composition.md`](./references/hero-composition.md), routed Section 43 in `skill.md` Section 28 Step 4, and updated `README.md` to `v1.12.0`.
+
 ## [1.11.0] - 2027-01-02
 
 ### Added
