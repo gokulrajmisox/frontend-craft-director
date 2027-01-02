@@ -1784,9 +1784,9 @@ steps in order and load only the references relevant to the task:
     `references/color-art-direction.md`, **Section 44**).
 4.  **Design a strong hero composition & select the right image tool**
     (`references/hero-pages-rules.md`, `references/hero-composition.md`, Section 16.1, Section 24.1, **Section 35**, **Section 43**).
-5.  **Discover/integrate real components, mobile navigation & section transition plans**
+5.  **Discover/integrate real components, mobile navigation, search bars & section transition plans**
     (`components/catalog.json`, `references/interaction-patterns.md`, Section 17,
-    `references/section-transition-direction.md`, `references/mobile-navigation-and-fixes.md`, **Section 34**, **Section 42**).
+    `references/section-transition-direction.md`, `references/mobile-navigation-and-fixes.md`, `references/search-bars-rules.md`, **Section 34**, **Section 42**, **Section 45**).
 6.  **Use cursor effects or 3D only where they improve the experience**
     (`references/cursor-effects.md`,
     `references/cinematic-3d-art-direction.md`,
@@ -2142,5 +2142,18 @@ Governs image preparation, background removal, compositing, and hero art directi
 - **Contrast Pairing & OFL License Discipline (§44.3):** Pair across `>= 2` contrasting axes; small UI/body text stays clean sans; single italic word is an AI-slop tell unless systematic; monospace strictly for labels/stats/metadata (never body or reflex eyebrow). Verify commercial licenses per foundry; safe SIL OFL-1.1 presets include `Inter` single-family, `Anton + Instrument Serif + Inter`, `Plus Jakarta Sans + IBM Plex Mono`, and `Newsreader + Inter`. **Explicitly flag Indic/multilingual cross-script pairings as a known gap — never invent unverified script pairings.**
 - **Kinetic Type & Marquee Guardrails (§44.4):** Expressive tier only, **max 1 per page**, brand-matched custom easing (generator presets banned). Prefer scroll/drag-reactive marquees; any looping track MUST pause on hover & focus, mark duplicate tracks `aria-hidden="true"`, stay legible at rest, stop cleanly under `prefers-reduced-motion: reduce`, and never hold essential copy.
 - **11-Point Micro-Typography & Font Performance Checklist (§44.5–44.6):** Reserved bold width on nav/tabs (`::after` `attr(data-text)`), `@supports (text-box: trim-both cap alphabetic)` (MDN/Baseline 2026 verified — both keywords, text-bearing headings/buttons/badges only, never long-form prose), `text-underline-offset: 0.2em`, `sup { line-height: 0 }`, fluid `clamp()` with `rem` zoom safety, `font-variant-caps: all-small-caps` on short acronyms only, curly quotes/apostrophes, middle truncation for filenames/IDs, `hyphens: auto` with `lang`, `-webkit-line-clamp` card titles, proximity + 3-level contrast before borders; variable WOFF2 for `>= 3` weights/axes vs subsetted static WOFF2 for 1–2 weights + metric-matched `swap` or `optional` for zero CLS.
+
+---
+
+## 45. Search Bars, Command Palettes & WAI-ARIA Combobox Rules
+
+**Authoritative reference:** [`references/search-bars-rules.md`](./references/search-bars-rules.md) (deduplicated with `SearchUnroll`, `ForgivingSearch`, `BottomSearchBar`, and `AdaptiveTabBar` in `§42.1.4`)
+**Companion implementations:** `Gokulraj-templates` (`components/search/`, `previews/search.html`)
+
+- **Context-Driven Pattern Selection (§45.1):** **Pill field** is the default for primary search; **Expanding icon-to-field** for secondary/space-constrained headers (**click/tap/focus trigger ONLY — never hover-only**, `<= 300ms`, focus outline preserved, zero layout jump); **Command Palette** (`⌘K`/`Ctrl+K`) for apps/docs/dashboards as an accelerator layered on visible entry (**never sole search on commerce/marketing**); **Name Pill mobile bottom tab search** for thumb-zone app/commerce navigation; **Autocomplete** for large corpora.
+- **Command Palette Anatomy & Fuzzy Honesty (§45.2):** Native `<dialog>` or focus trap, pinned auto-focused input, grouped results with category labels, recents first, per-row shortcut hints, `ESC` chip, and platform-correct `⌘K` (macOS) / `Ctrl+K` (Windows/Linux) trigger hint. **"Fuzzy" MUST mean real scored fuzzy matching** — label substring/prefix filtering honestly.
+- **Empty-Query Order, States & Rotating Placeholders (§45.3):** Empty-query dropdown strictly orders **Recents (persisted & removable) → Trending (real data only, never fabricated) → Shortcut hints**. Suggestion rows show title + one-line subtitle + match highlighting + async searching status line. Support all 6 states (`default / hover / focus / typing / filled+clear / loading`) with **no auto-return timers**. Rotating placeholders use concrete example queries only, pause on focus/hover, stop after first interaction, turn off in reduced motion, and always keep a real `<label>`.
+- **Doc-Verified WAI-ARIA 1.2 Combobox & Keyboard Contract (§45.4):** `<input role="combobox" aria-expanded aria-controls aria-autocomplete="list" aria-activedescendant>` keeping DOM focus on the input while `ArrowDown`/`ArrowUp` move active `<li role="option" aria-selected>`, `Enter` runs, `Escape` closes and restores trigger focus; polite `aria-live="polite"` result count region; labelled `>= 44px` clear button returning focus to input; `font-size: max(16px, 1rem)` + `inputmode="search"`; animation never blocks typing.
+- **Explicit Known Gaps (§45.5):** Voice/image entry, faceted search, and no-results recovery are explicitly flagged as unverified gaps outside this module — do not improvise them without dedicated verification.
 
 
