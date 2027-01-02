@@ -1780,7 +1780,8 @@ steps in order and load only the references relevant to the task:
 2.  **Select a visual direction** (Section 3.1, Phase B).
 3.  **Choose typography and palette intentionally**
     (`references/typography-direction.md`,
-    `references/color-art-direction.md`).
+    `references/typography-system-rules.md`,
+    `references/color-art-direction.md`, **Section 44**).
 4.  **Design a strong hero composition & select the right image tool**
     (`references/hero-pages-rules.md`, `references/hero-composition.md`, Section 16.1, Section 24.1, **Section 35**, **Section 43**).
 5.  **Discover/integrate real components, mobile navigation & section transition plans**
@@ -2128,5 +2129,18 @@ Governs image preparation, background removal, compositing, and hero art directi
 - **Social Proof Placement (§43.2.6):** At most **one restrained proof line** near the CTA when genuine data exists; full proof lives directly beneath the hero (below the fold). **Zero invented stats, ratings, or testimonials.**
 - **Layout Intent Split (§43.3):** Brand/editorial/portfolio heroes may spread elements spatially across the canvas (`references/hero-composition.md`); SaaS/lead/commerce heroes cluster `headline → sub → CTA/form → 3 objection bullets / proof line` tightly beside or over clear media space.
 - **LCP, Reduced Motion & Verified Sizing (§43.4):** Exactly **one LCP hero asset** (`loading="eager"`, `fetchpriority="high"`, explicit dimensions/aspect-ratio); secondary orbit/gallery/bento media compressed and deferred (`loading="lazy"`). Legible in the first painted HTML frame (`§39.0` — animation enhances, never gates LCP); static `prefers-reduced-motion: reduce` fallback mandatory. Derive sizing from `references/typography-direction.md` fluid `clamp()` tokens and `min-height: 100svh` (`§42.2`, noting reference reels supply no sizing specs), with true `375px` mobile recomposition and `>= 44px` tap targets.
+
+---
+
+## 44. Typography System, Micro-Typography & Kinetic Type Guardrails
+
+**Authoritative reference:** [`references/typography-system-rules.md`](./references/typography-system-rules.md) (extends [`references/typography-direction.md`](./references/typography-direction.md))
+**Companion implementations:** `Gokulraj-templates` (`components/typography/`, `previews/typography.html`)
+
+- **Single-Typeface Default & Oversized Display (§44.1):** Treat a single strong typeface (with real weight/optical range) as the premium default — build hierarchy through size, weight, optical size, tracking, and 3-level contrast before adding a second family. Limit oversized edge-to-edge display lockups to **1 per viewport** (`clamp()`, leading `1.0–1.1`, `overflow-x: clip`).
+- **Scale, Measure, Leading & Tracking Ladder (§44.2):** Page scale `5–6` steps (`16 / 20 / 24 / 32 / 48 / 64` fluid tokens), **`<= 3–4` sizes per single view/hero** (random off-scale sizes banned). Body default `>= 16px` (`16–18px`), `60–70ch` measure (sub-`14px` strictly as documented editorial short-measure exception). Leading/tracking: headings `1.0–1.15` (`-0.01em` mid → `-0.03em` hero); body `1.5–1.6` (`0em` — squeezed body tracking banned); uppercase labels `+0.06em–0.1em`.
+- **Contrast Pairing & OFL License Discipline (§44.3):** Pair across `>= 2` contrasting axes; small UI/body text stays clean sans; single italic word is an AI-slop tell unless systematic; monospace strictly for labels/stats/metadata (never body or reflex eyebrow). Verify commercial licenses per foundry; safe SIL OFL-1.1 presets include `Inter` single-family, `Anton + Instrument Serif + Inter`, `Plus Jakarta Sans + IBM Plex Mono`, and `Newsreader + Inter`. **Explicitly flag Indic/multilingual cross-script pairings as a known gap — never invent unverified script pairings.**
+- **Kinetic Type & Marquee Guardrails (§44.4):** Expressive tier only, **max 1 per page**, brand-matched custom easing (generator presets banned). Prefer scroll/drag-reactive marquees; any looping track MUST pause on hover & focus, mark duplicate tracks `aria-hidden="true"`, stay legible at rest, stop cleanly under `prefers-reduced-motion: reduce`, and never hold essential copy.
+- **11-Point Micro-Typography & Font Performance Checklist (§44.5–44.6):** Reserved bold width on nav/tabs (`::after` `attr(data-text)`), `@supports (text-box: trim-both cap alphabetic)` (MDN/Baseline 2026 verified — both keywords, text-bearing headings/buttons/badges only, never long-form prose), `text-underline-offset: 0.2em`, `sup { line-height: 0 }`, fluid `clamp()` with `rem` zoom safety, `font-variant-caps: all-small-caps` on short acronyms only, curly quotes/apostrophes, middle truncation for filenames/IDs, `hyphens: auto` with `lang`, `-webkit-line-clamp` card titles, proximity + 3-level contrast before borders; variable WOFF2 for `>= 3` weights/axes vs subsetted static WOFF2 for 1–2 weights + metric-matched `swap` or `optional` for zero CLS.
 
 

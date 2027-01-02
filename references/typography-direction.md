@@ -1,6 +1,7 @@
 # Reference Module: `typography-direction`
 
-**Canonical skill:** [`skill.md`](../skill.md) (Sections 3.3, 16.1, 16.4, 24)
+**Canonical skill:** [`skill.md`](../skill.md) (Sections 3.3, 16.1, 16.4, 24, **44**)
+**Companion rules:** [`references/typography-system-rules.md`](./typography-system-rules.md) (single-typeface default, leading/tracking & scale ladders, multi-axis contrast pairing, kinetic/marquee limits, 11 doc-verified micro-typography rules, and variable-vs-static WOFF2 performance)
 **Research reference:** [MaxiBestOf Typefaces](https://maxibestof.one/typefaces) & [Font Pairings](https://maxibestof.one/font-pairings) (used purely for pairing logic, scale contrast, and design research—never copy proprietary assets or layouts).
 
 Typography is not a wrapper for copy—it is the **structural and emotional architecture** of the interface. This module replaces default starter-template font stacks with deliberate pairing rules, fluid `clamp()` scales, optical alignment, and kinetic text engineering.
