@@ -5,6 +5,18 @@ All notable changes to **Frontend Craft Director** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.0] - 2027-01-02
+
+### Added
+- [`references/typography-system-rules.md`](./references/typography-system-rules.md) and **`skill.md` Section 44 (Typography System, Micro-Typography & Kinetic Type Guardrails)** (extending and deduplicating `references/typography-direction.md`, §§32, 36, 38.7, 38.11, and 42.2):
+  - **Single-Typeface Default & Display Budget:** Single-family hierarchy (size/weight/optical/tracking/contrast) as premium default; max 1 oversized edge-to-edge display moment per viewport (`clamp()`, leading `1.0–1.1`).
+  - **Scale, Measure, Leading & Tracking Ladder:** `5–6` page scale steps (`16/20/24/32/48/64`), `<= 3–4` sizes per view, body `>= 16px` (`60–70ch` measure; sub-`14px` named editorial exception only), headings `1.0–1.15` (`-0.01em` → `-0.03em`), body `1.5–1.6` (`0em`, squeezed body tracking banned), uppercase labels `+0.06em–0.1em`.
+  - **Contrast Pairing & License Discipline:** `>= 2` axis contrast, clean sans for small text, single-italic tell check, mono strictly for labels/stats/metadata, verified SIL OFL-1.1 presets (`Inter`, `Anton + Instrument Serif`, `Plus Jakarta Sans + IBM Plex Mono`, `Newsreader + Inter`), plus explicit **Indic/multilingual pairing gap** disclosure.
+  - **Kinetic Type, Marquee & 11-Point Doc-Verified Micro-Typography Checklist:** Expressive-tier max 1 per page, scroll/drag-reactive marquees pausing on hover/focus with `aria-hidden` duplicates and reduced-motion off-state; reserved bold width, Baseline-2026 `@supports (text-box: trim-both cap alphabetic)` progressive enhancement (headings/buttons/badges only), `text-underline-offset: 0.2em`, `sup { line-height: 0 }`, `font-variant-caps: all-small-caps`, curly punctuation, middle truncation, `hyphens: auto` + `lang`, `-webkit-line-clamp`, proximity + 3-level contrast, and variable-vs-static WOFF2 loading policy.
+
+### Changed
+- Cross-referenced `references/typography-system-rules.md` in [`references/typography-direction.md`](./references/typography-direction.md), routed Section 44 in `skill.md` Section 28 Step 3, and updated `README.md` to `v1.13.0`.
+
 ## [1.12.0] - 2027-01-02
 
 ### Added
