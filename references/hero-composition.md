@@ -4,7 +4,7 @@
 
 The hero is the single highest-leverage visual moment on an editorial, portfolio, cultural, or flagship product website.
 
-> **Template-First Priority:** Always reuse a complete matching Gokulraj Template or Awwwards hero composition first (~85–95% preserved design language). Use this custom **Editorial Halftone Hero: Photo-Into-Paper** composition **as a fallback** when no suitable existing hero reference fits — halftone is not mandatory on every website.
+> **Template-First & Archetype Priority (`§1.0` & `§43`):** Always reuse a complete matching Gokulraj Template first (~85–95% preserved design language) and choose the hero archetype by page job via [`references/hero-pages-rules.md`](./hero-pages-rules.md) (18 archetypes, conversion copy stack, proof placement, and LCP/sizing rules). Use this custom **Editorial Halftone Hero: Photo-Into-Paper** composition **as a fallback** when no suitable existing hero reference fits — halftone is not mandatory on every website.
 
 This module enforces **composition-led fallback hero architecture**—specifically placing **massive, expressive typography behind an oversized corner/edge-anchored subject** paired with an organic **halftone photo-into-paper dissolve**.
 
